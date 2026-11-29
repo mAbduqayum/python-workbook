@@ -81,3 +81,25 @@ class TestFindMissingComments:
         result = find_missing_comments(str(test_file))
 
         assert result == []
+
+    def test_indented_function_with_comment(self, tmp_path):
+        test_file = tmp_path / "test.py"
+        test_file.write_text(
+            "class A:\n    # Doc\n    def good(self):\n        pass\n",
+            encoding="utf-8",
+        )
+
+        result = find_missing_comments(str(test_file))
+
+        assert result == []
+
+    def test_indented_function_without_comment(self, tmp_path):
+        test_file = tmp_path / "test.py"
+        test_file.write_text(
+            "class A:\n    def bad(self):\n        pass\n",
+            encoding="utf-8",
+        )
+
+        result = find_missing_comments(str(test_file))
+
+        assert result == [[2, "bad"]]

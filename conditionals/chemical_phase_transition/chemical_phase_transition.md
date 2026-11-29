@@ -14,12 +14,12 @@ Write a program that determines the type of chemical phase transition based on t
 ```mermaid
 graph TD
     subgraph "Phase Transitions"
-        Solid -- Melting --> Liquid
-        Solid -- Sublimation --> Gas
-        Liquid -- Freezing --> Solid
-        Liquid -- Vaporization --> Gas
-        Gas -- Condensation --> Liquid
-        Gas -- Deposition --> Solid
+        solid -- melting --> liquid
+        solid -- sublimation --> gas
+        liquid -- freezing --> solid
+        liquid -- vaporization --> gas
+        gas -- condensation --> liquid
+        gas -- deposition --> solid
     end
 ```
 

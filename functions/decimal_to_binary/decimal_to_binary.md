@@ -6,7 +6,7 @@ You wrote this as a program in [Decimal to Binary](../../repetitions/decimal_to_
 
 ## Task
 
-- Create a function `decimal_to_binary(n)` that takes a decimal integer
+- Create a function `decimal_to_binary(n)` that takes a non-negative integer `n`
 - Return the binary representation as a string
 - Don't use the built-in `bin()`
 

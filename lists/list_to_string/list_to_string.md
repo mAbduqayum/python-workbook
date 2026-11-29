@@ -2,7 +2,7 @@
 
 Create a function to convert a list of words into a single sentence string.
 
-## Template:
+## Template
 
 ```python
 def list_to_string(words: list[str]) -> str:

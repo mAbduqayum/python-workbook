@@ -10,13 +10,14 @@ Convert an infix expression to postfix notation (Reverse Polish Notation).
 - Treat `'~'`, the unary minus from `mark_unary`, as an operator like the others
 
 Solve the [`precedence`](../precedence/precedence.md) exercise first. The
-algorithm needs it to decide which operator binds tighter, and you can import
-the function you already wrote rather than writing it a second time.
+algorithm needs it to decide which operator binds tighter, so copy your
+`precedence` function from that exercise into this file rather than writing
+it a second time.
 
-## Template:
+## Template
 
 ```python
-from lists.precedence.precedence import precedence
+# Copy your precedence function from the precedence exercise here
 
 
 def infix_to_postfix(tokens: list[str]) -> list[str]:

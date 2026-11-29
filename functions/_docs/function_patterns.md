@@ -37,19 +37,26 @@ def is_prime(n: int) -> bool:
             return False
     return True
 
-def is_palindrome(text: str) -> bool:
-    """Check if the text is a palindrome."""
+def is_phrase_palindrome(text: str) -> bool:
+    """Check if a phrase is a palindrome."""
     cleaned = text.lower().replace(" ", "")
-    return cleaned == cleaned[::-1]
+    left = 0
+    right = len(cleaned) - 1
+    while left < right:
+        if cleaned[left] != cleaned[right]:
+            return False
+        left += 1
+        right -= 1
+    return True
 
-print(is_even(4))              # True
-print(is_prime(17))            # True
-print(is_palindrome("radar"))  # True
+print(is_even(4))                     # True
+print(is_prime(17))                   # True
+print(is_phrase_palindrome("radar"))  # True
 ```
 
 `text.replace(old, new)` returns a copy of `text` with every `old` replaced by
 `new`. `replace(" ", "")` removes the spaces, so
-`is_palindrome("Never odd or even")` is `True` too.
+`is_phrase_palindrome("Never odd or even")` is `True` too.
 
 ## Conversion Functions
 
@@ -62,13 +69,13 @@ def celsius_to_fahrenheit(celsius: float) -> float:
     """Convert Celsius to Fahrenheit."""
     return celsius * 9 / 5 + 32
 
-def binary_to_decimal(binary: str) -> int:
-    """Convert binary string to decimal integer."""
-    return int(binary, 2)
+def minutes_to_seconds(minutes: int) -> int:
+    """Convert minutes to seconds."""
+    return minutes * 60
 
 print(fahrenheit_to_celsius(98.6))    # 37.0
 print(celsius_to_fahrenheit(100))     # 212.0
-print(binary_to_decimal("1010"))      # 10
+print(minutes_to_seconds(5))          # 300
 ```
 
 ## String Manipulation

@@ -1,6 +1,6 @@
 # Valid Triangle
 
-Write a program that determines if three positive side lengths can form a valid triangle, per the inequality below.
+Write a program that determines if three positive numbers as side lengths can form a valid triangle, per the inequality below.
 
 ## Triangle Inequality Theorem
 

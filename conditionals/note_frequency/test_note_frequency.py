@@ -20,6 +20,16 @@ import pytest
         ("A5", "880.00"),
         ("C5", "523.26"),
         ("A3", "220.00"),
+        ("C0", "16.35"),
+        ("c0", "16.35"),
+        ("B7", "3951.04"),
+        ("C8", "4186.08"),
+        ("c8", "4186.08"),
+        ("D8", "invalid note"),
+        ("B8", "invalid note"),
+        ("C9", "invalid note"),
+        ("C", "invalid note"),
+        ("C10", "invalid note"),
     ],
 )
 def test_note_frequency(solution, note, expected_output):

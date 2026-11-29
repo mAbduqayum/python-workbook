@@ -8,7 +8,7 @@ Compute the parity bit for groups of 8 bits using even parity.
 - Continue until blank line is entered
 - For each string, compute the parity bit using even parity
 - Display whether parity bit should be 0 or 1
-- Display error if input is not exactly 8 bits
+- Display error if input is not exactly 8 bits (`0` and `1`)
 
 ## Even Parity
 

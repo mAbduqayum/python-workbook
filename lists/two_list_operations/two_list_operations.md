@@ -7,7 +7,7 @@ Given two lists of equal length, create a third list containing the sum of corre
 - Create a function `two_list_sum(list1, list2)` that takes two lists of integers
 - Return a new list where each element is the sum of corresponding elements from both lists
 
-## Template:
+## Template
 
 ```python
 def two_list_sum(list1: list[int], list2: list[int]) -> list[int]:

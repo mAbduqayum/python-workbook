@@ -1,6 +1,6 @@
 # Find Missing Comments
 
-Create a function that finds Python functions without preceding comment lines.
+Create a function that finds Python functions without a `#` on the nearest non-blank line above them.
 
 ## Template
 
@@ -25,8 +25,9 @@ if __name__ == "__main__":
 
 ## Note
 
-- A function definition is a line starting with `def `
-- A function counts as documented when the nearest non-empty line above it contains a `#`
+- A function definition is a line that, ignoring leading whitespace, starts with `def `
+- Empty and whitespace-only lines above a `def` line are skipped
+- A function counts as documented when the nearest non-blank line above it contains a `#`, including inline comments like `x = 1  # note`
 - Return a list of lists: [line_number, function_name], using the line number of the `def` line
 - Report just the function name (without `def`, parameters, or colon)
-- A definition on the first line of the file has no line above it, so it is always reported
+- If a definition has no non-blank line above it (for example, on the first line of the file), it is reported

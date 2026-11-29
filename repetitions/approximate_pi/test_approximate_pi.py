@@ -1,21 +1,27 @@
 import re
 
+NUMBER_PATTERN = re.compile(r"-?\d+(?:\.\d+)?")
+
 
 def test_approximate_pi(solution):
     result = solution.run(input_text="")
 
-    lines = result.stdout.strip().split("\n")
-    approximation_lines = [
-        line for line in lines if any(char.isdigit() for char in line)
-    ]
+    approximations = []
+    for line in result.stdout.splitlines():
+        numbers = NUMBER_PATTERN.findall(line)
+        if numbers:
+            approximations.append(float(numbers[-1]))
 
-    assert len(approximation_lines) >= 15
+    assert len(approximations) >= 15, (
+        f"Expected at least 15 approximation lines, got {len(approximations)}"
+    )
 
-    # Check first approximation is 3.0
-    assert "3.0" in result.stdout or "3" in result.stdout
+    first_approximation = approximations[0]
+    assert abs(first_approximation - 3.0) < 1e-6, (
+        f"Expected first approximation to be 3.0, got {first_approximation}"
+    )
 
-    # Check that values are getting closer to pi (around 3.14159)
-    numbers = re.findall(r"\d+\.\d+", result.stdout)
-    if len(numbers) >= 15:
-        last_approximation = float(numbers[-1])
-        assert 3.0 < last_approximation < 3.3
+    last_approximation = approximations[-1]
+    assert 3.13 < last_approximation < 3.16, (
+        f"Expected 15th approximation near pi, got {last_approximation}"
+    )

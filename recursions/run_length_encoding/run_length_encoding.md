@@ -4,6 +4,8 @@ Create a recursive function that encodes a string using run-length encoding.
 
 Run-length encoding compresses consecutive identical characters by storing the count followed by the character. For example, "AAABBC" becomes "3A2B1C".
 
+Assume the unencoded text contains non-digit characters only.
+
 ## Template
 
 ```python

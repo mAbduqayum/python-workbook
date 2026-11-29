@@ -29,6 +29,6 @@ class TestReadFileContent:
 
     def test_unicode_content(self, tmp_path):
         test_file = tmp_path / "unicode.txt"
-        content = "Hello\nWorld"
+        content = "Салом, ҷаҳон!\nCafé ☕\n"
         test_file.write_text(content, encoding="utf-8")
         assert read_file_content(str(test_file)) == content

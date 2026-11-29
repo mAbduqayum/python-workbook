@@ -7,7 +7,7 @@ Convert a Roman numeral string to an integer.
 Write a function `roman_to_int(roman)` that converts a Roman numeral string to its integer value.
 
 - Roman numerals are written from largest to smallest, left to right, except for the subtraction cases: IV (4), IX (9), XL (40), XC (90), CD (400), CM (900)
-- Input will be a valid Roman numeral string
+- Input will be a valid uppercase Roman numeral string
 
 ## Template
 

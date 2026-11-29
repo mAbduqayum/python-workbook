@@ -2,7 +2,7 @@
 
 Create a function to find all prime numbers up to a given number (inclusive) using the Sieve of Eratosthenes algorithm.
 
-## Template:
+## Template
 
 ```python
 def sieve_of_eratosthenes(n: int) -> list[int]:

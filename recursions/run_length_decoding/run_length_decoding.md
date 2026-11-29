@@ -4,6 +4,8 @@ Create a recursive function that decodes a run-length encoded string.
 
 Run-length encoding represents consecutive identical characters as a count followed by the character. For example, "AAABBC" is encoded as "3A2B1C".
 
+Assume the unencoded text contains non-digit characters only, so each run is a positive integer count followed by a single non-digit character.
+
 ## Template
 
 ```python

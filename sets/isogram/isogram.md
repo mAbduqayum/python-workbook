@@ -7,7 +7,7 @@ Check whether a word or phrase has no repeating letters.
 Write a function `is_isogram(text)` that returns `True` if no letter appears more than once, and `False` otherwise.
 
 - The check is case-insensitive (`A` and `a` count as the same letter)
-- Spaces and hyphens are ignored
+- Non-letter characters (spaces, hyphens, digits, punctuation) are ignored
 - An empty string is an isogram
 
 ## Template

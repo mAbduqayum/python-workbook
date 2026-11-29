@@ -2,7 +2,7 @@
 
 Create a function to convert a string of exactly 9 space-separated integers into a 3x3 matrix.
 
-## Template:
+## Template
 
 ```python
 def to3x3matrix(string: str) -> list[list[int]]:

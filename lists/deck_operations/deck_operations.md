@@ -14,7 +14,7 @@ A card is its rank followed by its suit, e.g. `"2H"`, `"AS"`, `"KD"`.
 - Ranks (13): `2`, `3`, `4`, `5`, `6`, `7`, `8`, `9`, `10`, `J`, `Q`, `K`, `A`
 - Suits (4): `H` (Hearts), `D` (Diamonds), `C` (Clubs), `S` (Spades)
 
-## Template:
+## Template
 
 ```python
 def create_deck() -> list[str]:

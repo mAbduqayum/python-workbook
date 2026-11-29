@@ -12,6 +12,9 @@ import pytest
         ("Hel!23\n", "strong"),
         ("hello\n", "very weak"),
         ("12345\n", "very weak"),
+        ("   \n", "very weak"),
+        ("abc123\n", "weak"),
+        ("abcdefgh\n", "weak"),
     ],
 )
 def test_password_strength(solution, input_text, expected):

@@ -4,7 +4,8 @@ Write a function that converts a decimal number to hexadecimal string.
 
 ## Task
 
-- Create a function `decimal_hex(n)` that takes a decimal integer
+- Create a function `decimal_hex(n)` that takes a non-negative integer `n`
+- Use uppercase digits `A`–`F` for 10–15
 - Return the hexadecimal representation as a string
 - Don't use the built-in `hex()`
 

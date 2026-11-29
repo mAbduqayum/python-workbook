@@ -2,7 +2,7 @@
 
 Create a function to convert a string of space-separated integers into a list of integers.
 
-## Template:
+## Template
 
 ```python
 def str_to_ints(string: str) -> list[int]:

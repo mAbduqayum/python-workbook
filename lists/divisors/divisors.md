@@ -7,7 +7,7 @@ Return a list of all divisors of a given number.
 - Create a function `divisors(n)` that takes an integer
 - Return a list of all divisors of n in ascending order
 
-## Template:
+## Template
 
 ```python
 def divisors(n: int) -> list[int]:

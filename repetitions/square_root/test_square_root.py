@@ -3,6 +3,8 @@ import re
 
 import pytest
 
+NUMBER_PATTERN = re.compile(r"-?\d+(?:\.\d+)?")
+
 
 @pytest.mark.parametrize(
     "input_value, expected_sqrt",
@@ -19,8 +21,8 @@ import pytest
 def test_square_root(solution, input_value, expected_sqrt):
     result = solution.run(input_text=f"{input_value}\n")
 
-    numbers = re.findall(r"\d+\.\d+", result.stdout)
+    numbers = NUMBER_PATTERN.findall(result.stdout)
+    assert numbers, f"Expected numeric output, got: {result.stdout!r}"
 
-    if numbers:
-        actual = float(numbers[0])
-        assert abs(actual - expected_sqrt) < 1e-6
+    actual = float(numbers[-1])
+    assert abs(actual - expected_sqrt) < 1e-6

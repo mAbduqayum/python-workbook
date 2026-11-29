@@ -9,7 +9,7 @@ Deal cards from a deck to multiple players.
 - Each player receives the specified number of cards from the deck
 - Assume the deck has enough cards: `len(deck) >= num_players * cards_per_player`
 
-## Template:
+## Template
 
 ```python
 def deal_hands(deck: list[str], num_players: int, cards_per_player: int) -> list[list[str]]:

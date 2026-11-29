@@ -1,6 +1,6 @@
 # 4-Digit Palindrome
 
-Write a program that determines if a `4-digit` integer is a palindrome.
+Write a program that determines if a 4-digit integer is a palindrome.
 
 ## Examples
 

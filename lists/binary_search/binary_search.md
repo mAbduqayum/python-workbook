@@ -7,7 +7,7 @@ Perform binary search on a sorted list to find an element.
 - Create a function `binary_search(items, target)` that takes a list sorted in ascending order and a target value
 - Return the index of the target if found, -1 otherwise
 
-## Template:
+## Template
 
 ```python
 def binary_search(items: list, target) -> int:

@@ -2,7 +2,7 @@
 
 Create three functions to get the first, middle, and last items from a list.
 
-## Template:
+## Template
 
 ```python
 def first_item(items):

@@ -1,6 +1,6 @@
 # Triangle Angle Type
 
-Write a program that determines the type of triangle based on its three angles.
+Write a program that reads three positive numbers as angles in degrees and determines the type of triangle.
 
 ## Triangle Types
 

@@ -8,7 +8,7 @@ Mark unary operators (negative signs) in a tokenized expression.
 - Return a new list with each unary minus (negation) replaced by `'~'`
 - A minus is unary when it's the first token, follows `'('`, or follows another operator; otherwise it's binary (subtraction) and stays `'-'`
 
-## Template:
+## Template
 
 ```python
 def mark_unary(tokens: list[str]) -> list[str]:

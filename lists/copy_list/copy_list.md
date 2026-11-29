@@ -8,7 +8,7 @@ Create a copy of a list using slicing and prove it's a different object.
 - Return a copy of the list (not the same object)
 - Create a function `are_different_objects(l1, l2)` that checks if two lists are different objects
 
-## Template:
+## Template
 
 ```python
 def copy_list(l: list) -> list:

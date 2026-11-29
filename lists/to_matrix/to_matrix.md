@@ -8,7 +8,7 @@ Convert a flat list into a matrix with specified dimensions (general form).
 - Return a 2D list (matrix) with the specified number of rows and columns
 - Assume `len(numbers) == rows * cols`
 
-## Template:
+## Template
 
 ```python
 def to_matrix(numbers: list[int], rows: int, cols: int) -> list[list[int]]:

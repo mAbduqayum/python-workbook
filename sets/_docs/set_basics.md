@@ -74,12 +74,14 @@ s = {"apple", "banana", "cherry"}
 
 ## Frozen Sets
 
-If you need an immutable set (e.g., to use as a dictionary key), use `frozenset`:
+A regular `set` is mutable, so it cannot be placed inside another set. If you need an immutable set (for example, to
+store sets inside a set, or later as a dictionary key), use `frozenset`:
 
 ```python
 fs = frozenset([1, 2, 3])
 # fs.add(4)  # Error! frozenset is immutable
 
-# Can be used as dict key
-d = {fs: "value"}
+# Frozensets can be elements of another set
+groups = {frozenset([1, 2]), frozenset([3, 4])}
+print(frozenset([1, 2]) in groups)  # True
 ```

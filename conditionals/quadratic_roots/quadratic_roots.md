@@ -1,10 +1,10 @@
 # Exercise: Roots of a Quadratic Function
 
-Write a program that computes the real roots of a quadratic function using the quadratic formula. Print each root with 2 decimal places; when there are two, print them on one line, smallest first, separated by a space.
+Write a program that reads the coefficients `a`, `b`, and `c` (in that order, with `a ≠ 0`) and computes the real roots of a quadratic function using the quadratic formula. Print each root with 2 decimal places; when there are two, print them on one line, smallest first, separated by a space.
 
 ## Quadratic Formula
 
-For equation `ax² + bx + c = 0`:
+For equation `ax² + bx + c = 0` (`a ≠ 0`):
 
 - **Discriminant**: `𝚫 = b² - 4ac`
 - **Roots**: `x = (-b ± √𝚫) / (2a)`

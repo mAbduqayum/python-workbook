@@ -113,6 +113,8 @@ print("Hello", name, "you are", age, "years old")
 name = "Alice"
 age = 25
 print(f"Hello {name}, you are {age} years old")
+
+area = 19.6349
 print(f"The area is: {area:.2f}")  # 2 decimal places
 ```
 
@@ -140,14 +142,13 @@ A typical program follows this pattern:
 
 ```python
 # 1. Get input from user
-radius = float(input("Enter radius: "))
+age = int(input("Enter your age: "))
 
 # 2. Perform calculations
-pi = 3.14159
-area = pi * radius ** 2
+next_age = age + 1
 
 # 3. Display results
-print(f"The area is: {area}")
+print(f"Next year you will be {next_age}")
 ```
 
 ## Tips for Success

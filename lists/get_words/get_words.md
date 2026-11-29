@@ -2,7 +2,7 @@
 
 Create a function to convert a sentence into a list of words. Any run of whitespace separates words; leading and trailing spaces are ignored.
 
-## Template:
+## Template
 
 ```python
 def get_words(sentence: str) -> list[str]:

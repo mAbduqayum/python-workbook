@@ -8,7 +8,7 @@ Evaluate a postfix expression and return the result.
 - Return the numeric result of evaluating the expression
 - The token `'~'` is a unary minus: it negates the number before it
 
-## Template:
+## Template
 
 ```python
 def evaluate_postfix(tokens: list[str]) -> float:

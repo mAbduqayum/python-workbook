@@ -97,7 +97,7 @@ class ScriptRunner:
         except subprocess.TimeoutExpired:
             return RunResult("", f"timed out after {self.DEFAULT_TIMEOUT}s", 1)
         return RunResult(
-            result.stdout.strip(), result.stderr.strip(), result.returncode
+            result.stdout.rstrip(), result.stderr.strip(), result.returncode
         )
 
     def run(self, input_text: str = "") -> RunResult:

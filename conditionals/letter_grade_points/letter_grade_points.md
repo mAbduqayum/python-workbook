@@ -1,6 +1,6 @@
 # Exercise: Letter Grade to Grade Points
 
-Write a program that converts letter grades to their equivalent grade points.
+Write a program that converts a letter grade (case-insensitive) to its equivalent grade points.
 
 ## Grade Point Scale
 

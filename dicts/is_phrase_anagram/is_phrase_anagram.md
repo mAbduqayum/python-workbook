@@ -6,7 +6,7 @@ Check if two phrases are anagrams of each other, ignoring spaces and case.
 
 Write a function `is_phrase_anagram(phrase1, phrase2)` that determines if two phrases are anagrams.
 
-- Two phrases are anagrams if they contain the same letters with the same frequencies, ignoring spaces and case
+- Two phrases are anagrams if they contain the same characters with the same frequencies, ignoring spaces and case (every other character, such as punctuation, counts)
 
 ## Template
 

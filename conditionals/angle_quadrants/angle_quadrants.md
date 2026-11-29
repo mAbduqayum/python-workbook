@@ -1,6 +1,6 @@
 # Angle Quadrants
 
-Write a program that reads an angle in degrees and determines which quadrant it falls into on a coordinate plane.
+Write a program that reads an angle in degrees (an integer, possibly negative or 360 or more) and determines which quadrant it falls into on a coordinate plane.
 
 ## Quadrant Definitions
 

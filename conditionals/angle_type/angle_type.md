@@ -1,6 +1,6 @@
 # Angle Type
 
-Write a program that classifies a given angle based on its measurement in degrees.
+Write a program that classifies a given angle based on its measurement in degrees, read as an integer.
 
 ## Angle Classifications
 
