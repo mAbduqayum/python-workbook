@@ -95,6 +95,19 @@ These methods leave the list as it is and return a value:
 >
 > **Common mistake**: Writing `numbers = numbers.sort()` will set `numbers` to `None` because `sort()` returns `None`!
 
+## Removing Elements
+
+Use `del` to remove an item at a given index without returning it (unlike `pop()`):
+
+```python
+numbers = [10, 20, 30, 40]
+del numbers[1]
+print(numbers)  # [10, 30, 40]
+
+del numbers[-1]
+print(numbers)  # [10, 30]
+```
+
 ## Random Items
 
 The `random` module works on lists too. `random.choice()` picks one item, and `random.shuffle()` puts the items in a

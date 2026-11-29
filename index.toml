@@ -33,6 +33,7 @@
 "`>=`" = ["doc:conditionals:comparison_operators:the-comparison-operators", "doc:sets:set_operations:subset-and-superset"]
 "`|`" = [
   "doc:conditionals:match:common-match-patterns",
+  "doc:functions:type_hints_docstrings:union-type-hints",
   "doc:sets:set_operations:union",
   "doc:dicts:dict_operations:---merge-into-a-new-dict",
 ]
@@ -55,7 +56,7 @@
 "`case`" = ["doc:conditionals:match:basic-match-syntax"]
 "`continue`" = ["doc:repetitions:loop_control:continue---skip-to-next-iteration"]
 "`def`" = ["doc:functions:function_basics:defining-a-function"]
-"`del`" = ["doc:dicts:dict_basics:removing-elements"]
+"`del`" = ["doc:lists:list_operations:removing-elements", "doc:dicts:dict_basics:removing-elements"]
 "`elif`" = ["doc:conditionals:if_elif_else:syntax"]
 "`else`" = [
   "doc:conditionals:if_elif_else:syntax",
@@ -165,7 +166,6 @@
 "`difference()`" = ["doc:sets:set_operations:difference"]
 "`discard()`" = ["doc:sets:set_basics:removing-elements"]
 "`extend()`" = ["doc:lists:list_operations:common-list-methods"]
-"`fromkeys()`" = ["doc:sets:set_best_practices:pattern-1-remove-duplicates-from-a-list"]
 "`get()`" = ["doc:dicts:dict_basics:accessing-values", "doc:dicts:dict_best_practices:pattern-1-frequency-counting"]
 "`index()`" = ["doc:lists:list_operations:common-list-methods", "doc:lists:tuple:reading-a-tuple"]
 "`insert()`" = ["doc:lists:list_operations:common-list-methods"]
@@ -371,7 +371,11 @@
 "time complexity" = ["doc:sets:set_best_practices:performance-why-sets-are-fast", "doc:dicts:dict_best_practices:time-complexity"]
 "traceback" = ["doc:errors:error_examples:example-2-read-this-traceback", "appendix:debugging:reading-a-traceback"]
 "type conversion" = ["doc:intro:vars_and_types:type-conversion"]
-"type hint" = ["doc:functions:type_hints_docstrings:type-hints", "doc:lists:list_basics:lists-in-type-hints"]
+"type hint" = [
+  "doc:functions:type_hints_docstrings:type-hints",
+  "doc:functions:type_hints_docstrings:union-type-hints",
+  "doc:lists:list_basics:lists-in-type-hints",
+]
 "Unicode" = ["doc:files:utf8_encoding:python-strings-are-unicode"]
 "unpacking" = [
   "doc:conditionals:string_utils:string-operations-for-conditional-logic",

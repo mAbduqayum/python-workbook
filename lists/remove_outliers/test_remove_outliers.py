@@ -13,6 +13,8 @@ pytestmark = pytest.mark.skipif(
 @pytest.mark.parametrize(
     "numbers, expected",
     [
+        ([10, 3], []),
+        ([5, 5], []),
         ([100, 50, 75], [75]),
         ([10, 5, 8, 3], [5, 8]),
         ([1, 1, 5, 5], [1, 5]),
@@ -21,5 +23,7 @@ pytestmark = pytest.mark.skipif(
     ],
 )
 def test_remove_outliers(numbers, expected):
+    original = numbers.copy()
     result = remove_outliers(numbers)
+    assert numbers == original, "Original list should not be modified"
     assert sorted(result) == sorted(expected)

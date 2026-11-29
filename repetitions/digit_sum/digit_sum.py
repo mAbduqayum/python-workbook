@@ -1,4 +1,4 @@
-n = int(input())
+n = abs(int(input()))
 
 digit_sum = 0
 

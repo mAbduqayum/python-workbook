@@ -1,6 +1,6 @@
 # Exercise: Frequency to Name
 
-Write a program that classifies electromagnetic radiation based on its frequency.
+Write a program that classifies electromagnetic radiation based on its frequency, read as an integer in Hz.
 
 ## Electromagnetic Radiation Classifications
 

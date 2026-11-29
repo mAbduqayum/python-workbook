@@ -1,6 +1,6 @@
 # Exercise: Season from Date
 
-Write a program that determines the season based on a given month and day.
+Write a program that determines the season based on a given month name (case-insensitive) and day.
 
 ## Season Ranges
 

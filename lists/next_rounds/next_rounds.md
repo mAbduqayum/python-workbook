@@ -7,7 +7,7 @@ Track the next rounds in a card game tournament.
 - Create a function `next_rounds(n)` that takes the current round number
 - Return a list containing the next three rounds
 
-## Template:
+## Template
 
 ```python
 def next_rounds(n: int) -> list[int]:

@@ -8,7 +8,7 @@ Sort a list of integers in ascending order.
 - Return a new sorted list in ascending order
 - Do not modify the original list
 
-## Template:
+## Template
 
 ```python
 def sort_numbers(numbers: list[int]) -> list[int]:

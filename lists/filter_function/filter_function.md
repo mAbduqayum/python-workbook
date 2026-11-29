@@ -8,7 +8,7 @@ Implement a custom filter function that filters a list based on a callable condi
 - Return a new list containing only elements that satisfy the condition
 - The condition is a function that returns True or False
 
-## Template:
+## Template
 
 ```python
 from typing import Callable

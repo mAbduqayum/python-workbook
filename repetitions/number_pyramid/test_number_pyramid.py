@@ -5,8 +5,8 @@ import pytest
     "input_text, expected",
     [
         ("1\n", "1"),
-        ("3\n", "1\n 121\n12321"),
-        ("5\n", "1\n   121\n  12321\n 1234321\n123454321"),
+        ("3\n", "  1\n 121\n12321"),
+        ("5\n", "    1\n   121\n  12321\n 1234321\n123454321"),
     ],
 )
 def test_number_pyramid(solution, input_text, expected):

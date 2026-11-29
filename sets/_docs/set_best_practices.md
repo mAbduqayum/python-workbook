@@ -21,11 +21,19 @@ event), but it happens rarely enough that the average cost per `append`/`add` st
 ### Pattern 1: Remove Duplicates from a List
 
 ```python
-# Preserves NO order
-unique = list(set(my_list))
+items = [3, 1, 2, 1, 3]
 
-# Preserves order
-unique = list(dict.fromkeys(my_list))
+# Preserves NO order
+unique = list(set(items))
+
+# Preserves order with O(1) set lookup
+seen = set()
+unique_ordered = []
+for item in items:
+    if item not in seen:
+        seen.add(item)
+        unique_ordered.append(item)
+print(unique_ordered)  # [3, 1, 2]
 ```
 
 ### Pattern 2: Filter with Set Lookup

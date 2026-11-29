@@ -39,6 +39,39 @@ def full_name(first: str, last: str) -> str:
     return first + " " + last
 ```
 
+### Union Type Hints
+
+Sometimes a parameter or return value can be more than one type. Use `|`
+(read as "or") to write a **union type**:
+
+```python
+def double(value: int | float) -> int | float:
+    return value * 2
+
+
+def first_vowel(text: str) -> str | None:
+    for char in text:
+        if char.lower() in "aeiou":
+            return char
+    return None
+
+
+print(double(5))              # 10
+print(double(2.5))            # 5.0
+print(first_vowel("Python"))  # 'o'
+print(first_vowel("sky"))     # None
+```
+
+Common patterns:
+
+- `int | float` - accepts or returns either an `int` or a `float`
+- `str | None` - returns a `str`, or `None` when no match is found
+- `A | B | C` - chain more than two types with `|` when needed
+
+Writing `| None` on a return type (such as `str | None` or `float | None`)
+is especially common for functions that return `None` when there is no valid
+result.
+
 ### Why Use Type Hints?
 
 1. **Documentation**: Makes function expectations clear

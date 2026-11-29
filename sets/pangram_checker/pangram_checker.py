@@ -1,8 +1,5 @@
-import string
-
-
 def is_pangram(text: str) -> bool:
-    alphabet = set(string.ascii_lowercase)
+    alphabet = set("abcdefghijklmnopqrstuvwxyz")
     return set(text.lower()) >= alphabet
 
 

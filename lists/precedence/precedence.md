@@ -7,11 +7,12 @@ Return the precedence level of an operator.
 - Create a function `precedence(op)` that takes an operator character
 - Return an integer representing the precedence level
 - Higher number means higher precedence
+- Return `-1` for any other string (such as `"("`)
 
-## Template:
+## Template
 
 ```python
-def precedence(operation: str) -> int:
+def precedence(op: str) -> int:
     pass
 
 
@@ -23,4 +24,5 @@ if __name__ == "__main__":
     print(precedence('/'))  # 2
     print(precedence('^'))  # 3
     print(precedence('~'))  # 4 (unary minus)
+    print(precedence('('))  # -1
 ```

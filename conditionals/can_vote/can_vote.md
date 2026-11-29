@@ -1,6 +1,6 @@
 # Can Vote
 
-Write a program that determines if a person can vote based on their age (voting age is `18`).
+Write a program that determines if a person can vote based on their age (voting age is 18).
 
 ## Examples
 

@@ -1,6 +1,6 @@
 # Sound Levels
 
-Write a program that reads a sound level in decibels from the user and reports information about the sound based on common noise levels.
+Write a program that reads a sound level in decibels (an integer) from the user and reports information about the sound based on common noise levels.
 
 ## Sound Level Reference Table
 

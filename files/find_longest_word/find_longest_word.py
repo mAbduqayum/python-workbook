@@ -2,7 +2,11 @@ def find_longest_word(file_path: str) -> str:
     with open(file_path, "r", encoding="utf-8") as f:
         content = f.read()
     words = content.split()
-    return max(words, key=len)
+    longest = ""
+    for word in words:
+        if len(word) > len(longest):
+            longest = word
+    return longest
 
 
 if __name__ == "__main__":

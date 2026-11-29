@@ -9,7 +9,7 @@ Parse a mathematical expression string into a list of tokens.
 - Handle multi-digit numbers and ignore spaces
 - Operators: `+`, `-`, `*`, `/`, `^`; parentheses: `(`, `)`
 
-## Template:
+## Template
 
 ```python
 def tokenize_expression(expr: str) -> list[str]:

@@ -1,8 +1,12 @@
-from lists.divisors.divisors import divisors
-
-
 def is_perfect(n: int) -> bool:
-    return sum(divisors(n)) - n == n
+    if n <= 1:
+        return False
+
+    proper_divisors = []
+    for i in range(1, n):
+        if n % i == 0:
+            proper_divisors.append(i)
+    return sum(proper_divisors) == n
 
 
 if __name__ == "__main__":

@@ -49,3 +49,10 @@ class TestTail:
         tail(str(test_file), 1)
         captured = capsys.readouterr()
         assert captured.out == "Only line\n"
+
+    def test_zero_lines(self, tmp_path, capsys):
+        test_file = tmp_path / "test.txt"
+        test_file.write_text("Line 1\nLine 2\nLine 3\n", encoding="utf-8")
+        tail(str(test_file), 0)
+        captured = capsys.readouterr()
+        assert captured.out == ""

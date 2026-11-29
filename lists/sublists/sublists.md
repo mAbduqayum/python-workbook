@@ -8,7 +8,7 @@ Generate all possible sublists (contiguous subsequences) of a list.
 - Return a list of all possible sublists (including empty list and full list)
 - Order of the sublists doesn't matter
 
-## Template:
+## Template
 
 ```python
 def sublists(l: list) -> list[list]:

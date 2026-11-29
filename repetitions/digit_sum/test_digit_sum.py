@@ -8,6 +8,9 @@ import pytest
         ("99\n", "18"),
         ("1000\n", "1"),
         ("12345\n", "15"),
+        ("-5\n", "5"),
+        ("-456\n", "15"),
+        ("-1000\n", "1"),
     ],
 )
 def test_digit_sum(solution, input_text, expected):

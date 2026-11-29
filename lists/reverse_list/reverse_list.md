@@ -3,7 +3,7 @@
 Create a function that takes a string of space-separated integers and returns
 them as a list of integers in reverse order.
 
-## Template:
+## Template
 
 ```python
 def reverse_list(string: str) -> list[int]:

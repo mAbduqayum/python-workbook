@@ -15,15 +15,13 @@ class TestElementSequences:
         assert longest_element_sequence("NotAnElement") == []
 
     def test_molybdenum_sequence(self):
-        # Molybdenum should have a longest sequence of at least 8 elements
         result = longest_element_sequence("Molybdenum")
-        assert len(result) >= 8
+        assert len(result) == 9
         assert result[0] == "Molybdenum"
 
     def test_magnesium_sequence(self):
-        # Magnesium should have a longest sequence of at least 8 elements
         result = longest_element_sequence("Magnesium")
-        assert len(result) >= 8
+        assert len(result) == 9
         assert result[0] == "Magnesium"
 
     def test_case_insensitive(self):

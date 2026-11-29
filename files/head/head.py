@@ -9,6 +9,12 @@ def head(file_path: str, n: int = 10) -> None:
 
 
 if __name__ == "__main__":
-    head("../samples/poem.txt", 3)
-    print("---")
-    head("../samples/poems.txt", 3)
+    with open("poem.txt", "w") as f:
+        f.write("Roses are red,\n")
+        f.write("Violets are blue,\n")
+        f.write("Python is great,\n")
+        f.write("And so are you!\n")
+
+    head("poem.txt", 2)
+    # Roses are red,
+    # Violets are blue,

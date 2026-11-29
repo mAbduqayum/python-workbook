@@ -1,5 +1,5 @@
-def precedence(operation: str) -> int:
-    match operation:
+def precedence(op: str) -> int:
+    match op:
         case "+" | "-":
             return 1
         case "*" | "/":
@@ -19,3 +19,4 @@ if __name__ == "__main__":
     print(precedence("/"))  # 2
     print(precedence("^"))  # 3
     print(precedence("~"))  # 4 (unary minus)
+    print(precedence("("))  # -1

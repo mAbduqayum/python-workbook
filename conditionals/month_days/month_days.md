@@ -1,6 +1,6 @@
 # Exercise: Month Name to Number of Days
 
-The length of a month varies from `28` to `31` days. Create a program that reads the name of a month from the user as a string and displays the number of days in that month.
+The length of a month varies from 28 to 31 days. Create a program that reads the name of a month from the user as a string (case-insensitive) and displays the number of days in that month.
 
 ## Month Days
 

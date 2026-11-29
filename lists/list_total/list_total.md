@@ -2,7 +2,7 @@
 
 Create a function to calculate the sum of all integers in a list without using the built-in `sum` function.
 
-## Template:
+## Template
 
 ```python
 def list_total(numbers: list[int]) -> int:

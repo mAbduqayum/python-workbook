@@ -1,4 +1,4 @@
-grade = input()
+grade = input().upper()
 
 if grade == "A+":
     print("4.0")

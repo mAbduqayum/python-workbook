@@ -1,13 +1,14 @@
-# Merge Sort
+# Merge Sorted Lists
 
 Merge two sorted lists into one sorted list.
 
 ## Task
 
-- Create a function `merge_sort(list1, list2)` that takes two sorted lists
+- Create a function `merge_sort(list1, list2)` that takes two lists sorted in ascending order
 - Return a new sorted list containing all elements from both lists
+- Step through both sorted lists to merge them in order; do not use `sorted()` or `.sort()`
 
-## Template:
+## Template
 
 ```python
 def merge_sort(list1: list[int], list2: list[int]) -> list[int]:

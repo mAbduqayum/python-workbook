@@ -8,7 +8,7 @@ Determine if a number is a perfect number.
 - Return True if n is a perfect number, False otherwise
 - A perfect number equals the sum of its proper divisors (excluding itself)
 
-## Template:
+## Template
 
 ```python
 def is_perfect(n: int) -> bool:

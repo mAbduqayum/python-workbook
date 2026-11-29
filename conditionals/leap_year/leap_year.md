@@ -6,9 +6,9 @@ Write a program that determines whether a given year is a leap year.
 
 A year is a leap year if:
 
-1. **Divisible by `400`** → "leap year"
-2. **Divisible by `100`** (but not `400`) → "not leap year"
-3. **Divisible by `4`** (but not `100`) → "leap year"
+1. **Divisible by 400** → "leap year"
+2. **Divisible by 100** (but not 400) → "not leap year"
+3. **Divisible by 4** (but not 100) → "leap year"
 4. **All other years** → "not leap year"
 
 ## Examples

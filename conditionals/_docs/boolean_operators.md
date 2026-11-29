@@ -63,9 +63,8 @@ Python evaluates boolean expressions from left to right and stops as soon as the
 - `or`: Stops if the left side is `True` (already satisfied)
 
 ```python
-x = 0
-if x != 0 and (10 / x) > 1:
-    print("Valid")
-# x != 0 is False, so Python stops and never attempts 10 / x
-# Without short-circuiting, this would crash with ZeroDivisionError
+print(False and (1 / 0))  # False
+print(True or (1 / 0))    # True
+# Python stops at False (for and) and True (for or), so 1 / 0 is never run
+# Without short-circuiting, both lines would crash with ZeroDivisionError
 ```

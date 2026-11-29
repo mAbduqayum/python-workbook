@@ -6,7 +6,7 @@ You averaged exactly three numbers in [Average Calculator](../../intro/average/a
 
 ## Task
 
-- Read values from the user until 0 is entered (sentinel value)
+- Read values from the user until 0 is entered (sentinel value); at least one value comes before the 0
 - Compute the average of all values (excluding the 0)
 - Display the average
 

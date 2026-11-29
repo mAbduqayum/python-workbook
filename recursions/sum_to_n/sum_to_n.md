@@ -1,6 +1,6 @@
 # Sum to N
 
-Create a recursive function that calculates the sum from 1 to n.
+Create a recursive function that calculates the sum from 1 to n, where `n >= 1`.
 
 For example: `sum_to_n(5) = 5 + 4 + 3 + 2 + 1 = 15`
 

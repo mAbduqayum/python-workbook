@@ -12,7 +12,7 @@ Evaluate password strength based on character types, length, and special charact
   - Contains at least one special character `!@#$%^&*()_+-=[]{}|;:,.<>?`
   - Password length is at least 8 characters
 - Display the strength level based on criteria met:
-  - **very weak**: 1 criteria met
+  - **very weak**: 0 or 1 criterion met
   - **weak**: 2 criteria met
   - **medium**: 3 criteria met
   - **strong**: 4 criteria met

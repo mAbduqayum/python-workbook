@@ -2,6 +2,8 @@ import re
 
 import pytest
 
+NUMBER_PATTERN = re.compile(r"-?\d+(?:\.\d+)?")
+
 
 @pytest.mark.parametrize(
     "input_values, expected_perimeter",
@@ -17,8 +19,8 @@ import pytest
 def test_polygon_perimeter(solution, input_values, expected_perimeter):
     result = solution.run(input_text=input_values)
 
-    numbers = re.findall(r"\d+\.\d+", result.stdout)
+    numbers = NUMBER_PATTERN.findall(result.stdout)
+    assert numbers, f"Expected numeric output, got: {result.stdout!r}"
 
-    if numbers:
-        actual = float(numbers[0])
-        assert abs(actual - expected_perimeter) < 0.01
+    actual = float(numbers[-1])
+    assert abs(actual - expected_perimeter) < 0.01

@@ -1,6 +1,6 @@
 # BMI Categories
 
-Write a program that reads a person's height in meters, then their weight in kilograms, and displays the weight category of their `BMI`. It reads the two values in the same order as [Body Mass Index](../../intro/bmi/bmi.md).
+Write a program that reads a person's height in meters, then their weight in kilograms, and displays the weight category of their BMI. It reads the two values in the same order as [Body Mass Index](../../intro/bmi/bmi.md).
 
 ## BMI Categories
 

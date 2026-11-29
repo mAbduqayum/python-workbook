@@ -1,6 +1,6 @@
 # Power
 
-Create a recursive function that calculates base raised to exponent.
+Create a recursive function that calculates base raised to exponent, where `exp >= 0`.
 
 ## Template
 

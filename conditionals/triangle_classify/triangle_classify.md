@@ -1,6 +1,6 @@
 # Classifying Triangles
 
-A triangle can be classified based on the lengths of its sides as equilateral, isosceles, or scalene. Write a program that reads the lengths of three sides and determines the triangle's type.
+A triangle can be classified based on the lengths of its sides as equilateral, isosceles, or scalene. Write a program that reads three positive numbers for the side lengths and determines the triangle's type.
 
 ## Triangle Classifications
 

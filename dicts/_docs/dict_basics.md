@@ -22,9 +22,6 @@ person = {"name": "Alice", "age": 30, "city": "NYC"}
 pairs = [("a", 1), ("b", 2), ("c", 3)]
 d = dict(pairs)  # {'a': 1, 'b': 2, 'c': 3}
 
-# Dictionary comprehension
-squares = {x: x**2 for x in range(5)}  # {0: 0, 1: 1, 2: 4, 3: 9, 4: 16}
-
 # Using dict() constructor with keyword arguments
 config = dict(host="localhost", port=8080, debug=True)
 ```

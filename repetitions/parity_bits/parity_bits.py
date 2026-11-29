@@ -1,11 +1,20 @@
 bit_string = input()
 
 while bit_string != "":
-    if len(bit_string) != 8:
+    is_eight_bits = len(bit_string) == 8
+    ones_count = 0
+
+    if is_eight_bits:
+        for bit in bit_string:
+            if bit == "1":
+                ones_count += 1
+            elif bit != "0":
+                is_eight_bits = False
+                break
+
+    if not is_eight_bits:
         print("Error: Input must be exactly 8 bits")
     else:
-        ones_count = bit_string.count("1")
-
         # Even parity: the parity bit must make the total number of 1s even
         if ones_count % 2 == 0:
             parity_bit = 0

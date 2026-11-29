@@ -4,11 +4,11 @@ An online store shows search results page by page. Extract a single page of resu
 
 ## Task
 
-- Create a function `get_page(items, page_num, page_size)` that takes a list of items, a page number, and a page size
+- Create a function `get_page(items, page_num, page_size)` that takes a list of items, a page number (starting at 1), and a page size
 - Return a new list containing only the items on that page
 - A page past the end returns `[]`
 
-## Template:
+## Template
 
 ```python
 def get_page(items: list, page_num: int, page_size: int) -> list:

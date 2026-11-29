@@ -7,6 +7,7 @@ Count how many different words a text has.
 Write a function `distinct_words(text)` that returns the number of different
 words in `text`.
 
+- Words are separated by whitespace; punctuation stays part of the word
 - Case doesn't matter: `The` and `the` are the same word
 
 ## Template
