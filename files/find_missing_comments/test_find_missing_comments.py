@@ -13,7 +13,7 @@ pytestmark = pytest.mark.skipif(
 class TestFindMissingComments:
     def test_function_with_comment(self, tmp_path):
         test_file = tmp_path / "test.py"
-        test_file.write_text("# Comment\ndef foo():\n    pass\n", encoding="utf-8")
+        test_file.write_text("# Comment\ndef foo():\n    pass\n")
 
         result = find_missing_comments(str(test_file))
 
@@ -21,7 +21,7 @@ class TestFindMissingComments:
 
     def test_function_without_comment(self, tmp_path):
         test_file = tmp_path / "test.py"
-        test_file.write_text("def foo():\n    pass\n", encoding="utf-8")
+        test_file.write_text("def foo():\n    pass\n")
 
         result = find_missing_comments(str(test_file))
 
@@ -29,10 +29,7 @@ class TestFindMissingComments:
 
     def test_mixed_functions(self, tmp_path):
         test_file = tmp_path / "test.py"
-        test_file.write_text(
-            "# Good\ndef good():\n    pass\n\ndef bad():\n    pass\n",
-            encoding="utf-8",
-        )
+        test_file.write_text("# Good\ndef good():\n    pass\n\ndef bad():\n    pass\n")
 
         result = find_missing_comments(str(test_file))
 
@@ -40,9 +37,7 @@ class TestFindMissingComments:
 
     def test_inline_comment(self, tmp_path):
         test_file = tmp_path / "test.py"
-        test_file.write_text(
-            "x = 1  # not a function comment\ndef foo():\n    pass\n", encoding="utf-8"
-        )
+        test_file.write_text("x = 1  # not a function comment\ndef foo():\n    pass\n")
 
         result = find_missing_comments(str(test_file))
 
@@ -50,7 +45,7 @@ class TestFindMissingComments:
 
     def test_empty_lines_before_function(self, tmp_path):
         test_file = tmp_path / "test.py"
-        test_file.write_text("# Comment\n\n\ndef foo():\n    pass\n", encoding="utf-8")
+        test_file.write_text("# Comment\n\n\ndef foo():\n    pass\n")
 
         result = find_missing_comments(str(test_file))
 
@@ -58,9 +53,7 @@ class TestFindMissingComments:
 
     def test_multiple_missing(self, tmp_path):
         test_file = tmp_path / "test.py"
-        test_file.write_text(
-            "def foo():\n    pass\n\ndef bar():\n    pass\n", encoding="utf-8"
-        )
+        test_file.write_text("def foo():\n    pass\n\ndef bar():\n    pass\n")
 
         result = find_missing_comments(str(test_file))
 
@@ -68,7 +61,7 @@ class TestFindMissingComments:
 
     def test_function_with_parameters(self, tmp_path):
         test_file = tmp_path / "test.py"
-        test_file.write_text("def foo(x, y, z):\n    pass\n", encoding="utf-8")
+        test_file.write_text("def foo(x, y, z):\n    pass\n")
 
         result = find_missing_comments(str(test_file))
 
@@ -76,7 +69,7 @@ class TestFindMissingComments:
 
     def test_empty_file(self, tmp_path):
         test_file = tmp_path / "test.py"
-        test_file.write_text("", encoding="utf-8")
+        test_file.write_text("")
 
         result = find_missing_comments(str(test_file))
 
@@ -84,10 +77,7 @@ class TestFindMissingComments:
 
     def test_indented_function_with_comment(self, tmp_path):
         test_file = tmp_path / "test.py"
-        test_file.write_text(
-            "class A:\n    # Doc\n    def good(self):\n        pass\n",
-            encoding="utf-8",
-        )
+        test_file.write_text("class A:\n    # Doc\n    def good(self):\n        pass\n")
 
         result = find_missing_comments(str(test_file))
 
@@ -95,10 +85,7 @@ class TestFindMissingComments:
 
     def test_indented_function_without_comment(self, tmp_path):
         test_file = tmp_path / "test.py"
-        test_file.write_text(
-            "class A:\n    def bad(self):\n        pass\n",
-            encoding="utf-8",
-        )
+        test_file.write_text("class A:\n    def bad(self):\n        pass\n")
 
         result = find_missing_comments(str(test_file))
 

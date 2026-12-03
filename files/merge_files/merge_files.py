@@ -1,7 +1,7 @@
 def merge_files(file_paths: list[str], output_path: str) -> None:
-    with open(output_path, "w", encoding="utf-8") as outfile:
+    with open(output_path, "w") as outfile:
         for file_path in file_paths:
-            with open(file_path, "r", encoding="utf-8") as infile:
+            with open(file_path, "r") as infile:
                 outfile.write(infile.read())
 
 

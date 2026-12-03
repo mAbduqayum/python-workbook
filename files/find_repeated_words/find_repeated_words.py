@@ -1,7 +1,7 @@
 def find_repeated_words(file_path: str) -> list[list[int | str]]:
     repeats = []
     prev_word = None
-    with open(file_path, "r", encoding="utf-8") as f:
+    with open(file_path, "r") as f:
         for line_num, line in enumerate(f, 1):
             words = line.split()
             for word in words:

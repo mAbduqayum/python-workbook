@@ -1,7 +1,7 @@
 def tail(file_path: str, n: int = 10) -> None:
     if n <= 0:
         return
-    with open(file_path, "r", encoding="utf-8") as f:
+    with open(file_path, "r") as f:
         lines = f.readlines()
     for line in lines[-n:]:
         print(line.rstrip("\n"))

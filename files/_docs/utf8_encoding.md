@@ -48,13 +48,13 @@ it is saved to a file or sent over the internet.
 ### Encoding: Text → Bytes
 
 When you need to save text to a file or send it over the internet, you convert
-it to bytes:
+it to bytes (UTF-8 is the default):
 
 ```python
 text = "Hello, 世界!"
 
 # Convert string to bytes
-encoded = text.encode('utf-8')
+encoded = text.encode()
 print(encoded)  # b'Hello, \xe4\xb8\x96\xe7\x95\x8c!'
 print(type(encoded))  # <class 'bytes'>
 ```
@@ -64,46 +64,43 @@ print(type(encoded))  # <class 'bytes'>
 When you receive bytes and want readable text:
 
 ```python
-byte_data = b'Hello, \xe4\xb8\x96\xe7\x95\x8c!'
+byte_data = b"Hello, \xe4\xb8\x96\xe7\x95\x8c!"
 
 # Convert bytes back to string
-decoded = byte_data.decode('utf-8')
+decoded = byte_data.decode()
 print(decoded)  # Hello, 世界!
 ```
 
 ### Reading and Writing Files
 
-Always specify encoding when working with files. Since Python 3.15, `open()`
-uses UTF-8 when you leave it out, but older versions use your operating
-system's default encoding, which is not UTF-8 everywhere (Windows often uses
-a different one). Naming the encoding keeps your code reading a file the same
-way on every computer and every Python version.
+`open()` uses UTF-8 by default, so reading and writing text in any language or
+with emojis works out of the box:
 
 ```python
 # Writing
-with open('myfile.txt', 'w', encoding='utf-8') as f:
+with open("myfile.txt", "w") as f:
     f.write("Hello, 世界! 🎉")
 
 # Reading
-with open('myfile.txt', 'r', encoding='utf-8') as f:
+with open("myfile.txt", "r") as f:
     content = f.read()
 ```
 
+> **Note:** In Python versions older than 3.15, `open()` used the operating
+> system's default encoding instead (which is often not UTF-8 on Windows), so
+> code written for older versions passes `encoding="utf-8"` explicitly.
+
 ### Common Gotcha: The UnicodeDecodeError
 
-If you see this error, it usually means:
-
-1. The file isn't actually UTF-8 encoded
-2. On a Python older than 3.15, you left out the encoding, and your system's
-   default doesn't match the file
+If you see this error when reading a file, the file wasn't saved as UTF-8:
 
 ```python
 # This fails if the file uses a different encoding
-with open('oldfile.txt', 'r', encoding='utf-8') as f:
+with open("oldfile.txt", "r") as f:
     content = f.read()  # UnicodeDecodeError!
 
-# If you know the file's real encoding, use that instead
-with open('oldfile.txt', 'r', encoding='latin-1') as f:
+# If you know the file's real encoding, pass it to open()
+with open("oldfile.txt", "r", encoding="latin-1") as f:
     content = f.read()
 ```
 
@@ -116,12 +113,13 @@ with open('oldfile.txt', 'r', encoding='latin-1') as f:
 
 ## Quick Reference
 
-| Task             | Code                                |
-|------------------|-------------------------------------|
-| String to bytes  | `"text".encode('utf-8')`            |
-| Bytes to string  | `b"bytes".decode('utf-8')`          |
-| Read UTF-8 file  | `open(file, 'r', encoding='utf-8')` |
-| Write UTF-8 file | `open(file, 'w', encoding='utf-8')` |
+| Task                | Code                                  |
+|---------------------|---------------------------------------|
+| String to bytes     | `"text".encode()`                     |
+| Bytes to string     | `b"bytes".decode()`                   |
+| Read UTF-8 file     | `open(file, "r")`                     |
+| Write UTF-8 file    | `open(file, "w")`                     |
+| Read non-UTF-8 file | `open(file, "r", encoding="latin-1")` |
 
 ---
 
@@ -130,7 +128,8 @@ with open('oldfile.txt', 'r', encoding='latin-1') as f:
 1. **UTF-8** is the most popular way to represent text as numbers
 2. **Python strings** hold Unicode text; UTF-8 is how that text is stored as
    bytes
-3. **Always specify `encoding='utf-8'`** when reading/writing files
+3. **`open()` uses UTF-8 by default**; pass `encoding=` only when a file uses
+   another encoding
 4. Use `.encode()` to go from text → bytes
 5. Use `.decode()` to go from bytes → text
 

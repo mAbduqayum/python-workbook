@@ -1,5 +1,5 @@
 def head(file_path: str, n: int = 10) -> None:
-    with open(file_path, "r", encoding="utf-8") as f:
+    with open(file_path, "r") as f:
         count = 0
         for line in f:
             if count >= n:

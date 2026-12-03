@@ -1,12 +1,11 @@
 def remove_blank_lines(input_path: str, output_path: str) -> int:
     removed = 0
-    with open(input_path, "r", encoding="utf-8") as infile:
-        with open(output_path, "w", encoding="utf-8") as outfile:
-            for line in infile:
-                if line.strip():
-                    outfile.write(line)
-                else:
-                    removed += 1
+    with open(input_path, "r") as infile, open(output_path, "w") as outfile:
+        for line in infile:
+            if line.strip():
+                outfile.write(line)
+            else:
+                removed += 1
     return removed
 
 

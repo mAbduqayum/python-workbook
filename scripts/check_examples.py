@@ -318,7 +318,7 @@ def readings(claim: str) -> list[str]:
 def literal(text: str) -> tuple[bool, object]:
     try:
         return True, ast.literal_eval(text)
-    except (ValueError, TypeError, SyntaxError, MemoryError, RecursionError):
+    except ValueError, TypeError, SyntaxError, MemoryError, RecursionError:
         return False, None
 
 
@@ -800,7 +800,7 @@ def run_file(
     page: Page, name: str, source: str, start: int, markdown: str, block_end: int
 ) -> None:
     """Save a block labeled **File:** to the page's folder, and run it if it is main.py."""
-    (page.folder / name).write_text(source, encoding="utf-8")
+    (page.folder / name).write_text(source)
     if name != "main.py":
         return
     forget_modules_in(page.folder)
@@ -956,7 +956,7 @@ def load_solution(solution: Path) -> tuple[dict, BaseException | None]:
     """The namespace of the solution, run as a module rather than as a program."""
     namespace = {"__name__": solution.stem, "__file__": str(solution)}
     recorder = Recorder(str(solution))
-    source = solution.read_text(encoding="utf-8")
+    source = solution.read_text()
     error = run_statement(compile(source, str(solution), "exec"), namespace, recorder)
     return namespace, error
 
@@ -1020,7 +1020,7 @@ def uses_random(source: str) -> bool:
 
 def check_examples(page: Page, markdown: str, solution: Path) -> None:
     """Each example's input, given to the solution, prints its output."""
-    source = solution.read_text(encoding="utf-8")
+    source = solution.read_text()
     random_output = uses_random(source)
     for found in EXAMPLE.finditer(markdown):
         first_block, second_block = found.group(3), found.group(4)
@@ -1067,7 +1067,7 @@ def check_exercise(scratch: Path, statement: str, extra: list[str]) -> Page:
     if not solution.is_file():
         page.problem(1, f"no {solution.name} to run the examples against")
         return page
-    statement_markdown = (ROOT / statement).read_text(encoding="utf-8")
+    statement_markdown = (ROOT / statement).read_text()
     any_order = ANY_ORDER.search(statement_markdown) is not None
     os.chdir(folder)
     sys.path.insert(0, str(solution.parent))
@@ -1090,7 +1090,7 @@ def check_exercise(scratch: Path, statement: str, extra: list[str]) -> Page:
             )
 
         for path in [statement, *extra]:
-            markdown = (ROOT / path).read_text(encoding="utf-8")
+            markdown = (ROOT / path).read_text()
             part = Page(path, namespace, folder, any_order=any_order)
             namespace["__name__"] = "__main__"
             random.seed(0)
@@ -1115,7 +1115,7 @@ def check_page(scratch: Path, path: str) -> Page:
     folder = scratch / path.replace("/", "_")
     folder.mkdir()
     page = Page(path, {"__name__": "__main__"}, folder)
-    markdown = (ROOT / path).read_text(encoding="utf-8")
+    markdown = (ROOT / path).read_text()
     random.seed(0)
     os.chdir(folder)
     sys.path.insert(0, str(folder))

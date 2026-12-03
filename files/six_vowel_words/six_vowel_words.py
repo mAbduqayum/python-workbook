@@ -1,6 +1,6 @@
 def six_vowel_words(file_path: str) -> list[str]:
     result = []
-    with open(file_path, "r", encoding="utf-8") as f:
+    with open(file_path, "r") as f:
         for line in f:
             word = line.strip()
             if has_six_vowels_in_order(word):

@@ -1,5 +1,5 @@
 def append_line(file_path: str, line: str) -> None:
-    with open(file_path, "a", encoding="utf-8") as f:
+    with open(file_path, "a") as f:
         f.write(line + "\n")
 
 

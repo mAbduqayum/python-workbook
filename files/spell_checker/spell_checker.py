@@ -1,13 +1,13 @@
 def spell_checker(file_path: str, dictionary_path: str) -> list[str]:
     dictionary = set()
-    with open(dictionary_path, "r", encoding="utf-8") as f:
+    with open(dictionary_path, "r") as f:
         for line in f:
             word = line.strip().lower()
             if word:
                 dictionary.add(word)
 
     misspelled = set()
-    with open(file_path, "r", encoding="utf-8") as f:
+    with open(file_path, "r") as f:
         for line in f:
             words = line.split()
             for word in words:

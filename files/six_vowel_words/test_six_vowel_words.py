@@ -13,7 +13,7 @@ pytestmark = pytest.mark.skipif(
 class TestSixVowelWords:
     def test_facetiously(self, tmp_path):
         test_file = tmp_path / "words.txt"
-        test_file.write_text("facetiously\n", encoding="utf-8")
+        test_file.write_text("facetiously\n")
 
         result = six_vowel_words(str(test_file))
 
@@ -21,7 +21,7 @@ class TestSixVowelWords:
 
     def test_abstentiously(self, tmp_path):
         test_file = tmp_path / "words.txt"
-        test_file.write_text("abstentiously\n", encoding="utf-8")
+        test_file.write_text("abstentiously\n")
 
         result = six_vowel_words(str(test_file))
 
@@ -29,9 +29,7 @@ class TestSixVowelWords:
 
     def test_multiple_valid_words(self, tmp_path):
         test_file = tmp_path / "words.txt"
-        test_file.write_text(
-            "facetiously\nabstentiously\nabstemiously\n", encoding="utf-8"
-        )
+        test_file.write_text("facetiously\nabstentiously\nabstemiously\n")
 
         result = six_vowel_words(str(test_file))
 
@@ -39,7 +37,7 @@ class TestSixVowelWords:
 
     def test_mixed_valid_and_invalid(self, tmp_path):
         test_file = tmp_path / "words.txt"
-        test_file.write_text("facetiously\nhello\nworld\n", encoding="utf-8")
+        test_file.write_text("facetiously\nhello\nworld\n")
 
         result = six_vowel_words(str(test_file))
 
@@ -47,7 +45,7 @@ class TestSixVowelWords:
 
     def test_no_valid_words(self, tmp_path):
         test_file = tmp_path / "words.txt"
-        test_file.write_text("hello\nworld\npython\n", encoding="utf-8")
+        test_file.write_text("hello\nworld\npython\n")
 
         result = six_vowel_words(str(test_file))
 
@@ -55,7 +53,7 @@ class TestSixVowelWords:
 
     def test_case_insensitive(self, tmp_path):
         test_file = tmp_path / "words.txt"
-        test_file.write_text("FacEtIoUsLy\n", encoding="utf-8")
+        test_file.write_text("FacEtIoUsLy\n")
 
         result = six_vowel_words(str(test_file))
 
@@ -63,7 +61,7 @@ class TestSixVowelWords:
 
     def test_empty_file(self, tmp_path):
         test_file = tmp_path / "words.txt"
-        test_file.write_text("", encoding="utf-8")
+        test_file.write_text("")
 
         result = six_vowel_words(str(test_file))
 
@@ -71,7 +69,7 @@ class TestSixVowelWords:
 
     def test_vowels_out_of_order(self, tmp_path):
         test_file = tmp_path / "words.txt"
-        test_file.write_text("eiaouy\n", encoding="utf-8")
+        test_file.write_text("eiaouy\n")
 
         result = six_vowel_words(str(test_file))
 

@@ -1,6 +1,6 @@
 def word_frequency(file_path: str) -> dict[str, int]:
     freq = {}
-    with open(file_path, "r", encoding="utf-8") as f:
+    with open(file_path, "r") as f:
         for line in f:
             words = line.split()
             for word in words:
@@ -17,7 +17,7 @@ def word_frequency2(file_path: str) -> dict[str, int]:
     from collections import Counter
 
     words = []
-    with open(file_path, "r", encoding="utf-8") as f:
+    with open(file_path, "r") as f:
         for line in f:
             for word in line.split():
                 clean_word = word.lower().strip(".,!?;:'\"")

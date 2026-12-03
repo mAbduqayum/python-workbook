@@ -1,5 +1,5 @@
 def vocabulary_size(file_path: str) -> int:
-    with open(file_path, "r", encoding="utf-8") as f:
+    with open(file_path, "r") as f:
         content = f.read()
     words = set()
     for word in content.split():

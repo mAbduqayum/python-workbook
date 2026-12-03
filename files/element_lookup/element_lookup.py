@@ -3,7 +3,7 @@ def load_elements(file_path: str) -> dict:
     by_symbol = {}
     by_name = {}
 
-    with open(file_path, "r", encoding="utf-8") as f:
+    with open(file_path, "r") as f:
         for line in f:
             parts = line.strip().split()
             if len(parts) == 3:

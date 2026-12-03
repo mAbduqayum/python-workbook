@@ -13,17 +13,17 @@ def tokenize(text: str) -> list[str]:
 
 def redact_text(input_path: str, words_path: str, output_path: str) -> int:
     sensitive_words = set()
-    with open(words_path, "r", encoding="utf-8") as f:
+    with open(words_path, "r") as f:
         for line in f:
             word = line.strip().lower()
             if word:
                 sensitive_words.add(word)
 
-    with open(input_path, "r", encoding="utf-8") as f:
+    with open(input_path, "r") as f:
         text = f.read()
 
     count = 0
-    with open(output_path, "w", encoding="utf-8") as f:
+    with open(output_path, "w") as f:
         for token in tokenize(text):
             if token.lower() in sensitive_words:
                 f.write("*" * len(token))

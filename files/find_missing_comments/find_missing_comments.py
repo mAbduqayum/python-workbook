@@ -8,7 +8,7 @@ def has_preceding_comment(lines: list[str], def_index: int) -> bool:
 
 def find_missing_comments(file_path: str) -> list[list[int | str]]:
     missing = []
-    with open(file_path, "r", encoding="utf-8") as f:
+    with open(file_path, "r") as f:
         lines = f.readlines()
 
     for line_number, line in enumerate(lines, 1):

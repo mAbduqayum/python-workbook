@@ -14,20 +14,20 @@ class TestWriteLines:
     def test_write_three_lines(self, tmp_path):
         test_file = tmp_path / "output.txt"
         write_lines(str(test_file), ["apple", "banana", "cherry"])
-        assert test_file.read_text(encoding="utf-8") == "apple\nbanana\ncherry\n"
+        assert test_file.read_text() == "apple\nbanana\ncherry\n"
 
     def test_write_single_line(self, tmp_path):
         test_file = tmp_path / "output.txt"
         write_lines(str(test_file), ["hello"])
-        assert test_file.read_text(encoding="utf-8") == "hello\n"
+        assert test_file.read_text() == "hello\n"
 
     def test_write_empty_list(self, tmp_path):
         test_file = tmp_path / "output.txt"
         write_lines(str(test_file), [])
-        assert test_file.read_text(encoding="utf-8") == ""
+        assert test_file.read_text() == ""
 
     def test_overwrites_existing(self, tmp_path):
         test_file = tmp_path / "output.txt"
-        test_file.write_text("old content", encoding="utf-8")
+        test_file.write_text("old content")
         write_lines(str(test_file), ["new"])
-        assert test_file.read_text(encoding="utf-8") == "new\n"
+        assert test_file.read_text() == "new\n"

@@ -1,12 +1,11 @@
 def remove_comments(input_path: str, output_path: str) -> int:
     removed = 0
-    with open(input_path, "r", encoding="utf-8") as infile:
-        with open(output_path, "w", encoding="utf-8") as outfile:
-            for line in infile:
-                if line.lstrip().startswith("#"):
-                    removed += 1
-                else:
-                    outfile.write(line)
+    with open(input_path, "r") as infile, open(output_path, "w") as outfile:
+        for line in infile:
+            if line.lstrip().startswith("#"):
+                removed += 1
+            else:
+                outfile.write(line)
     return removed
 
 

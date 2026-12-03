@@ -13,7 +13,7 @@ pytestmark = pytest.mark.skipif(
 class TestFindRepeatedWords:
     def test_simple_repeat(self, tmp_path):
         test_file = tmp_path / "test.txt"
-        test_file.write_text("the the quick fox\n", encoding="utf-8")
+        test_file.write_text("the the quick fox\n")
 
         result = find_repeated_words(str(test_file))
 
@@ -21,7 +21,7 @@ class TestFindRepeatedWords:
 
     def test_case_insensitive(self, tmp_path):
         test_file = tmp_path / "test.txt"
-        test_file.write_text("The the quick fox\n", encoding="utf-8")
+        test_file.write_text("The the quick fox\n")
 
         result = find_repeated_words(str(test_file))
 
@@ -29,7 +29,7 @@ class TestFindRepeatedWords:
 
     def test_multiple_repeats(self, tmp_path):
         test_file = tmp_path / "test.txt"
-        test_file.write_text("the the fox fox\n", encoding="utf-8")
+        test_file.write_text("the the fox fox\n")
 
         result = find_repeated_words(str(test_file))
 
@@ -37,7 +37,7 @@ class TestFindRepeatedWords:
 
     def test_across_lines(self, tmp_path):
         test_file = tmp_path / "test.txt"
-        test_file.write_text("the quick\nquick fox\n", encoding="utf-8")
+        test_file.write_text("the quick\nquick fox\n")
 
         result = find_repeated_words(str(test_file))
 
@@ -45,7 +45,7 @@ class TestFindRepeatedWords:
 
     def test_no_repeats(self, tmp_path):
         test_file = tmp_path / "test.txt"
-        test_file.write_text("the quick brown fox\n", encoding="utf-8")
+        test_file.write_text("the quick brown fox\n")
 
         result = find_repeated_words(str(test_file))
 
@@ -53,7 +53,7 @@ class TestFindRepeatedWords:
 
     def test_empty_file(self, tmp_path):
         test_file = tmp_path / "test.txt"
-        test_file.write_text("", encoding="utf-8")
+        test_file.write_text("")
 
         result = find_repeated_words(str(test_file))
 
@@ -61,7 +61,7 @@ class TestFindRepeatedWords:
 
     def test_with_punctuation(self, tmp_path):
         test_file = tmp_path / "test.txt"
-        test_file.write_text("Hello, hello! World world.\n", encoding="utf-8")
+        test_file.write_text("Hello, hello! World world.\n")
 
         result = find_repeated_words(str(test_file))
 

@@ -1,5 +1,5 @@
 def find_longest_word(file_path: str) -> str:
-    with open(file_path, "r", encoding="utf-8") as f:
+    with open(file_path, "r") as f:
         content = f.read()
     words = content.split()
     longest = ""

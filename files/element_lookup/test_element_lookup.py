@@ -11,7 +11,7 @@ except ImportError:
 class TestLoadElements:
     def test_load_simple(self, tmp_path):
         test_file = tmp_path / "elements.txt"
-        test_file.write_text("1 H Hydrogen\n2 He Helium\n", encoding="utf-8")
+        test_file.write_text("1 H Hydrogen\n2 He Helium\n")
 
         result = load_elements(str(test_file))
 
@@ -24,7 +24,7 @@ class TestLoadElements:
 
     def test_load_multiple_elements(self, tmp_path):
         test_file = tmp_path / "elements.txt"
-        test_file.write_text("1 H Hydrogen\n6 C Carbon\n8 O Oxygen\n", encoding="utf-8")
+        test_file.write_text("1 H Hydrogen\n6 C Carbon\n8 O Oxygen\n")
 
         result = load_elements(str(test_file))
 
@@ -34,7 +34,7 @@ class TestLoadElements:
 
     def test_empty_file(self, tmp_path):
         test_file = tmp_path / "elements.txt"
-        test_file.write_text("", encoding="utf-8")
+        test_file.write_text("")
 
         result = load_elements(str(test_file))
 
@@ -47,7 +47,7 @@ class TestLoadElements:
 class TestLookupElement:
     def test_lookup_by_number(self, tmp_path):
         test_file = tmp_path / "elements.txt"
-        test_file.write_text("1 H Hydrogen\n", encoding="utf-8")
+        test_file.write_text("1 H Hydrogen\n")
         elements = load_elements(str(test_file))
 
         result = lookup_element(elements, "1")
@@ -56,7 +56,7 @@ class TestLookupElement:
 
     def test_lookup_by_symbol(self, tmp_path):
         test_file = tmp_path / "elements.txt"
-        test_file.write_text("2 He Helium\n", encoding="utf-8")
+        test_file.write_text("2 He Helium\n")
         elements = load_elements(str(test_file))
 
         result = lookup_element(elements, "He")
@@ -65,7 +65,7 @@ class TestLookupElement:
 
     def test_lookup_by_symbol_case_insensitive(self, tmp_path):
         test_file = tmp_path / "elements.txt"
-        test_file.write_text("2 He Helium\n", encoding="utf-8")
+        test_file.write_text("2 He Helium\n")
         elements = load_elements(str(test_file))
 
         result = lookup_element(elements, "he")
@@ -74,7 +74,7 @@ class TestLookupElement:
 
     def test_lookup_by_name(self, tmp_path):
         test_file = tmp_path / "elements.txt"
-        test_file.write_text("6 C Carbon\n", encoding="utf-8")
+        test_file.write_text("6 C Carbon\n")
         elements = load_elements(str(test_file))
 
         result = lookup_element(elements, "Carbon")
@@ -83,7 +83,7 @@ class TestLookupElement:
 
     def test_lookup_by_name_case_insensitive(self, tmp_path):
         test_file = tmp_path / "elements.txt"
-        test_file.write_text("6 C Carbon\n", encoding="utf-8")
+        test_file.write_text("6 C Carbon\n")
         elements = load_elements(str(test_file))
 
         result = lookup_element(elements, "carbon")
@@ -92,7 +92,7 @@ class TestLookupElement:
 
     def test_lookup_not_found(self, tmp_path):
         test_file = tmp_path / "elements.txt"
-        test_file.write_text("1 H Hydrogen\n", encoding="utf-8")
+        test_file.write_text("1 H Hydrogen\n")
         elements = load_elements(str(test_file))
 
         result = lookup_element(elements, "99")
@@ -101,9 +101,7 @@ class TestLookupElement:
 
     def test_lookup_multiple_elements(self, tmp_path):
         test_file = tmp_path / "elements.txt"
-        test_file.write_text(
-            "1 H Hydrogen\n2 He Helium\n6 C Carbon\n", encoding="utf-8"
-        )
+        test_file.write_text("1 H Hydrogen\n2 He Helium\n6 C Carbon\n")
         elements = load_elements(str(test_file))
 
         assert lookup_element(elements, "1") == "Hydrogen"

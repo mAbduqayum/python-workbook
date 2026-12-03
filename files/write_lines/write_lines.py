@@ -1,5 +1,5 @@
 def write_lines(file_path: str, lines: list[str]) -> None:
-    with open(file_path, "w", encoding="utf-8") as f:
+    with open(file_path, "w") as f:
         for line in lines:
             f.write(line + "\n")
 

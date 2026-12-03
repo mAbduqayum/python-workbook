@@ -91,7 +91,7 @@ class Use:
 
 
 def read(path: str) -> str:
-    return (ROOT / path).read_text(encoding="utf-8")
+    return (ROOT / path).read_text()
 
 
 def section(markdown: str, heading: str) -> str:
@@ -193,7 +193,7 @@ def anchors(markdown: str) -> set[str]:
 def stale_labels(entries: list[tuple[str, list[str]]], pages: list[Page]) -> list[str]:
     """The labels for this repo's pages that name a page or a heading it lacks."""
     pages_by_label = by_label(pages)
-    text = INDEX.read_text(encoding="utf-8")
+    text = INDEX.read_text()
     checked = set()
     problems = []
     for term, labels in entries:
@@ -458,7 +458,7 @@ def uses_on(page: Page, terms: set[str]) -> list[Use]:
         start = markdown[: found.start(1)].count("\n") + 1
         try:
             block_terms = terms_used(found.group(1), terms)
-        except (SyntaxError, tokenize.TokenError):
+        except SyntaxError, tokenize.TokenError:
             # A syntax outline, `if condition:` over a comment.
             continue
         for term, line in block_terms:
@@ -495,7 +495,7 @@ def report_early(early: dict[str, list[Use]], taught_in: dict[str, Page]) -> Non
 
 
 def main() -> None:
-    entries = index_entries(tomllib.loads(INDEX.read_text(encoding="utf-8")))
+    entries = index_entries(tomllib.loads(INDEX.read_text()))
     pages = reading_order()
     taught_in = teaching_pages(entries, pages)
     terms = set(taught_in)

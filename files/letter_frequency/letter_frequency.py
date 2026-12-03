@@ -1,6 +1,6 @@
 def letter_frequency(file_path: str) -> dict[str, int]:
     freq = {}
-    with open(file_path, "r", encoding="utf-8") as f:
+    with open(file_path, "r") as f:
         for char in f.read():
             if char.isalpha():
                 char = char.lower()
