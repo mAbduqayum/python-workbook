@@ -3,7 +3,7 @@ name = "python-workbook"
 version = "0.1.0"
 description = "A structured collection of Python exercises with automated tests"
 readme = "README.md"
-requires-python = ">=3.13"
+requires-python = ">=3.15"
 dependencies = []
 
 # Installing the workbook into its own venv puts the repo root on `sys.path`,
