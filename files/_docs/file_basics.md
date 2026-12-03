@@ -5,7 +5,7 @@
 Use the `open()` function to open a file:
 
 ```python
-file = open("example.txt", "r", encoding="utf-8")
+file = open("example.txt", "r")
 content = file.read()
 file.close()
 ```
@@ -25,7 +25,7 @@ Always use the `with` statement to open a file. It closes the file when its bloc
 ends, even if an exception stops the block early:
 
 ```python
-with open("example.txt", "r", encoding="utf-8") as file:
+with open("example.txt", "r") as file:
     content = file.read()
 # file is automatically closed here
 ```
@@ -34,8 +34,8 @@ To work with several files at once, list them in parentheses:
 
 ```python
 with (
-    open("input.txt", encoding="utf-8") as infile,
-    open("output.txt", "w", encoding="utf-8") as outfile,
+    open("input.txt") as infile,
+    open("output.txt", "w") as outfile,
 ):
     outfile.write(infile.read())
 ```
@@ -45,7 +45,7 @@ with (
 ### Read entire file
 
 ```python
-with open("file.txt", "r", encoding="utf-8") as f:
+with open("file.txt", "r") as f:
     content = f.read()  # Returns entire file as string
 ```
 
@@ -54,7 +54,7 @@ with open("file.txt", "r", encoding="utf-8") as f:
 Each line ends with a newline. `strip()` removes it, along with any spaces or tabs at either end.
 
 ```python
-with open("file.txt", "r", encoding="utf-8") as f:
+with open("file.txt", "r") as f:
     for line in f:
         print(line.strip())
 ```
@@ -68,14 +68,14 @@ the spaces in front. `startswith()` checks how a string begins:
 ### Read all lines as list
 
 ```python
-with open("file.txt", "r", encoding="utf-8") as f:
+with open("file.txt", "r") as f:
     lines = f.readlines()  # Returns list of lines (with newlines)
 ```
 
 ### Read single line
 
 ```python
-with open("file.txt", "r", encoding="utf-8") as f:
+with open("file.txt", "r") as f:
     first_line = f.readline()  # Returns first line
     second_line = f.readline()  # Returns second line
 ```
@@ -85,7 +85,7 @@ with open("file.txt", "r", encoding="utf-8") as f:
 ### Write string to file
 
 ```python
-with open("file.txt", "w", encoding="utf-8") as f:
+with open("file.txt", "w") as f:
     f.write("Hello, World!\n")
 ```
 
@@ -93,7 +93,7 @@ with open("file.txt", "w", encoding="utf-8") as f:
 
 ```python
 lines = ["line 1", "line 2", "line 3"]
-with open("file.txt", "w", encoding="utf-8") as f:
+with open("file.txt", "w") as f:
     for line in lines:
         f.write(line + "\n")
 ```
@@ -102,24 +102,23 @@ Or using `writelines()` (note: doesn't add newlines automatically):
 
 ```python
 lines = ["line 1\n", "line 2\n", "line 3\n"]
-with open("file.txt", "w", encoding="utf-8") as f:
+with open("file.txt", "w") as f:
     f.writelines(lines)
 ```
 
 ## Appending to Files
 
 ```python
-with open("file.txt", "a", encoding="utf-8") as f:
+with open("file.txt", "a") as f:
     f.write("New line at the end\n")
 ```
 
 ## Encoding
 
-Always specify `encoding="utf-8"` for text files, so your code reads them the same way on every computer and every
-Python version:
+`open()` reads and writes text files as UTF-8 by default. Pass `encoding=` when a file uses a different encoding:
 
 ```python
-with open("file.txt", "r", encoding="utf-8") as f:
+with open("legacy.txt", "r", encoding="latin-1") as f:
     content = f.read()
 ```
 
@@ -128,14 +127,14 @@ with open("file.txt", "r", encoding="utf-8") as f:
 ### Count lines in a file
 
 ```python
-with open("file.txt", "r", encoding="utf-8") as f:
+with open("file.txt", "r") as f:
     line_count = sum(1 for _ in f)
 ```
 
 ### Process each line
 
 ```python
-with open("file.txt", "r", encoding="utf-8") as f:
+with open("file.txt", "r") as f:
     for line_num, line in enumerate(f, 1):
         print(f"{line_num}: {line.strip()}")
 ```
@@ -143,7 +142,6 @@ with open("file.txt", "r", encoding="utf-8") as f:
 ### Copy file content
 
 ```python
-with open("source.txt", "r", encoding="utf-8") as src:
-    with open("dest.txt", "w", encoding="utf-8") as dst:
-        dst.write(src.read())
+with open("source.txt", "r") as src, open("dest.txt", "w") as dst:
+    dst.write(src.read())
 ```

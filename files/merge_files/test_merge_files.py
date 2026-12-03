@@ -17,51 +17,51 @@ class TestMergeFiles:
         file3 = tmp_path / "file3.txt"
         output = tmp_path / "merged.txt"
 
-        file1.write_text("Content 1\n", encoding="utf-8")
-        file2.write_text("Content 2\n", encoding="utf-8")
-        file3.write_text("Content 3\n", encoding="utf-8")
+        file1.write_text("Content 1\n")
+        file2.write_text("Content 2\n")
+        file3.write_text("Content 3\n")
 
         merge_files([str(file1), str(file2), str(file3)], str(output))
 
-        assert output.read_text(encoding="utf-8") == "Content 1\nContent 2\nContent 3\n"
+        assert output.read_text() == "Content 1\nContent 2\nContent 3\n"
 
     def test_merge_single_file(self, tmp_path):
         file1 = tmp_path / "file1.txt"
         output = tmp_path / "merged.txt"
 
-        file1.write_text("Only content\n", encoding="utf-8")
+        file1.write_text("Only content\n")
 
         merge_files([str(file1)], str(output))
 
-        assert output.read_text(encoding="utf-8") == "Only content\n"
+        assert output.read_text() == "Only content\n"
 
     def test_merge_empty_list(self, tmp_path):
         output = tmp_path / "merged.txt"
 
         merge_files([], str(output))
 
-        assert output.read_text(encoding="utf-8") == ""
+        assert output.read_text() == ""
 
     def test_merge_without_trailing_newlines(self, tmp_path):
         file1 = tmp_path / "file1.txt"
         file2 = tmp_path / "file2.txt"
         output = tmp_path / "merged.txt"
 
-        file1.write_text("First", encoding="utf-8")
-        file2.write_text("Second", encoding="utf-8")
+        file1.write_text("First")
+        file2.write_text("Second")
 
         merge_files([str(file1), str(file2)], str(output))
 
-        assert output.read_text(encoding="utf-8") == "FirstSecond"
+        assert output.read_text() == "FirstSecond"
 
     def test_merge_with_empty_file(self, tmp_path):
         file1 = tmp_path / "file1.txt"
         file2 = tmp_path / "file2.txt"
         output = tmp_path / "merged.txt"
 
-        file1.write_text("Content\n", encoding="utf-8")
-        file2.write_text("", encoding="utf-8")
+        file1.write_text("Content\n")
+        file2.write_text("")
 
         merge_files([str(file1), str(file2)], str(output))
 
-        assert output.read_text(encoding="utf-8") == "Content\n"
+        assert output.read_text() == "Content\n"

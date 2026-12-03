@@ -14,8 +14,8 @@ class TestSpellChecker:
     def test_simple_misspelled(self, tmp_path):
         dict_file = tmp_path / "dict.txt"
         text_file = tmp_path / "text.txt"
-        dict_file.write_text("hello\nworld\n", encoding="utf-8")
-        text_file.write_text("hello wrld\n", encoding="utf-8")
+        dict_file.write_text("hello\nworld\n")
+        text_file.write_text("hello wrld\n")
 
         result = spell_checker(str(text_file), str(dict_file))
 
@@ -24,8 +24,8 @@ class TestSpellChecker:
     def test_case_insensitive(self, tmp_path):
         dict_file = tmp_path / "dict.txt"
         text_file = tmp_path / "text.txt"
-        dict_file.write_text("hello\nworld\n", encoding="utf-8")
-        text_file.write_text("HELLO World\n", encoding="utf-8")
+        dict_file.write_text("hello\nworld\n")
+        text_file.write_text("HELLO World\n")
 
         result = spell_checker(str(text_file), str(dict_file))
 
@@ -34,8 +34,8 @@ class TestSpellChecker:
     def test_punctuation(self, tmp_path):
         dict_file = tmp_path / "dict.txt"
         text_file = tmp_path / "text.txt"
-        dict_file.write_text("hello\nworld\n", encoding="utf-8")
-        text_file.write_text("Hello, world!\n", encoding="utf-8")
+        dict_file.write_text("hello\nworld\n")
+        text_file.write_text("Hello, world!\n")
 
         result = spell_checker(str(text_file), str(dict_file))
 
@@ -44,8 +44,8 @@ class TestSpellChecker:
     def test_multiple_misspelled(self, tmp_path):
         dict_file = tmp_path / "dict.txt"
         text_file = tmp_path / "text.txt"
-        dict_file.write_text("hello\nworld\n", encoding="utf-8")
-        text_file.write_text("helo wrld xyz\n", encoding="utf-8")
+        dict_file.write_text("hello\nworld\n")
+        text_file.write_text("helo wrld xyz\n")
 
         result = spell_checker(str(text_file), str(dict_file))
 
@@ -54,8 +54,8 @@ class TestSpellChecker:
     def test_no_duplicates(self, tmp_path):
         dict_file = tmp_path / "dict.txt"
         text_file = tmp_path / "text.txt"
-        dict_file.write_text("hello\nworld\n", encoding="utf-8")
-        text_file.write_text("xyz xyz xyz\n", encoding="utf-8")
+        dict_file.write_text("hello\nworld\n")
+        text_file.write_text("xyz xyz xyz\n")
 
         result = spell_checker(str(text_file), str(dict_file))
 
@@ -64,8 +64,8 @@ class TestSpellChecker:
     def test_all_correct(self, tmp_path):
         dict_file = tmp_path / "dict.txt"
         text_file = tmp_path / "text.txt"
-        dict_file.write_text("hello\nworld\n", encoding="utf-8")
-        text_file.write_text("hello world\n", encoding="utf-8")
+        dict_file.write_text("hello\nworld\n")
+        text_file.write_text("hello world\n")
 
         result = spell_checker(str(text_file), str(dict_file))
 
@@ -74,8 +74,8 @@ class TestSpellChecker:
     def test_empty_text(self, tmp_path):
         dict_file = tmp_path / "dict.txt"
         text_file = tmp_path / "text.txt"
-        dict_file.write_text("hello\nworld\n", encoding="utf-8")
-        text_file.write_text("", encoding="utf-8")
+        dict_file.write_text("hello\nworld\n")
+        text_file.write_text("")
 
         result = spell_checker(str(text_file), str(dict_file))
 

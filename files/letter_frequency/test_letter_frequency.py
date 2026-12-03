@@ -13,7 +13,7 @@ pytestmark = pytest.mark.skipif(
 class TestLetterFrequency:
     def test_simple_text(self, tmp_path):
         test_file = tmp_path / "test.txt"
-        test_file.write_text("Hello", encoding="utf-8")
+        test_file.write_text("Hello")
 
         result = letter_frequency(str(test_file))
 
@@ -21,7 +21,7 @@ class TestLetterFrequency:
 
     def test_case_insensitive(self, tmp_path):
         test_file = tmp_path / "test.txt"
-        test_file.write_text("AaBbCc", encoding="utf-8")
+        test_file.write_text("AaBbCc")
 
         result = letter_frequency(str(test_file))
 
@@ -29,7 +29,7 @@ class TestLetterFrequency:
 
     def test_ignores_non_letters(self, tmp_path):
         test_file = tmp_path / "test.txt"
-        test_file.write_text("a1b2c3!@#", encoding="utf-8")
+        test_file.write_text("a1b2c3!@#")
 
         result = letter_frequency(str(test_file))
 
@@ -37,7 +37,7 @@ class TestLetterFrequency:
 
     def test_multiline(self, tmp_path):
         test_file = tmp_path / "test.txt"
-        test_file.write_text("abc\nabc\nabc\n", encoding="utf-8")
+        test_file.write_text("abc\nabc\nabc\n")
 
         result = letter_frequency(str(test_file))
 
@@ -45,7 +45,7 @@ class TestLetterFrequency:
 
     def test_empty_file(self, tmp_path):
         test_file = tmp_path / "test.txt"
-        test_file.write_text("", encoding="utf-8")
+        test_file.write_text("")
 
         result = letter_frequency(str(test_file))
 
@@ -53,7 +53,7 @@ class TestLetterFrequency:
 
     def test_no_letters(self, tmp_path):
         test_file = tmp_path / "test.txt"
-        test_file.write_text("123 !@# 456", encoding="utf-8")
+        test_file.write_text("123 !@# 456")
 
         result = letter_frequency(str(test_file))
 
