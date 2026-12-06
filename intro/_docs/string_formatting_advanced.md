@@ -4,13 +4,13 @@ Formatting features for lining up output and making numbers easier to read.
 
 ## Width and Alignment
 
-| Format    | Description            | Example            | Output       |
-|-----------|------------------------|--------------------|--------------|
-| `{n:5}`   | Minimum width 5        | `f"{42:5}"`        | `   42`      |
-| `{n:05}`  | Width 5, zero-padded   | `f"{42:05}"`       | `00042`      |
-| `{s:<10}` | Left align, width 10   | `f"{'hello':<10}"` | `hello     ` |
-| `{s:>10}` | Right align, width 10  | `f"{'hello':>10}"` | `     hello` |
-| `{s:^10}` | Center align, width 10 | `f"{'hello':^10}"` | `  hello   ` |
+| Format    | Description            | Example            | Output         |
+|-----------|------------------------|--------------------|----------------|
+| `{n:5}`   | Minimum width 5        | `f"{42:5}"`        | `   42`        |
+| `{n:05}`  | Width 5, zero-padded   | `f"{42:05}"`       | `00042`        |
+| `{s:<10}` | Left align, width 10   | `f"{'hello':<10}"` | `hello     `   |
+| `{s:>10}` | Right align, width 10  | `f"{'hello':>10}"` | `     hello`   |
+| `{s:^10}` | Center align, width 10 | `f"{'hello':^10}"` | `   hello    ` |
 
 ## Custom Fill Characters
 
