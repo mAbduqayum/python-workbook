@@ -344,6 +344,7 @@
 "operator" = ["doc:intro:math_operators:the-arithmetic-operators", "doc:lists:pointer:is-and-"]
 "operator precedence" = ["doc:conditionals:boolean_operators:operator-precedence"]
 "order of operations" = ["doc:intro:math_operators:order-of-operations-pemdas"]
+"package" = ["doc:functions:modules:importing-from-another-folder"]
 "packing" = ["doc:lists:tuple:packing-and-unpacking"]
 "palindrome" = ["doc:functions:function_patterns:boolean-returning-functions"]
 "parameter" = ["doc:functions:function_basics:single-parameter"]
@@ -456,7 +457,7 @@
 
 [module]
 "creating" = ["doc:functions:modules:creating-a-module"]
-"importing" = ["doc:functions:import:importing-modules"]
+"importing" = ["doc:functions:import:importing-modules", "doc:functions:modules:importing-from-another-folder"]
 "naming" = ["doc:functions:modules:dont-name-files-after-built-in-modules"]
 
 [nested]

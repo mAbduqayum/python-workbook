@@ -10,13 +10,13 @@ Evaluate a mathematical expression from start to finish.
 
 Solve the [`tokenize_expression`](../tokenize_expression/tokenize_expression.md),
 [`mark_unary`](../mark_unary/mark_unary.md),
-[`infix_to_postfix`](../infix_to_postfix/infix_to_postfix.md) (along with
-[`precedence`](../precedence/precedence.md)), and
-[`evaluate_postfix`](../evaluate_postfix/evaluate_postfix.md) exercises first.
-Copy your `tokenize_expression`, `mark_unary`, `precedence`,
-`infix_to_postfix`, and `evaluate_postfix` functions from those exercises
-into this file; `evaluate_expression` only has to call the pipeline functions
-in order, each one working on what the last one returned.
+[`infix_to_postfix`](../infix_to_postfix/infix_to_postfix.md), and
+[`evaluate_postfix`](../evaluate_postfix/evaluate_postfix.md) exercises first,
+and import those four functions (`infix_to_postfix` already imports
+[`precedence`](../precedence/precedence.md)). This function only has to call
+them in order, each one working on what the last one returned. (If you keep your
+`.py` files in one flat folder instead of this workbook's subfolders, drop the
+`lists.<name>.` prefix from each import.)
 
 ## The Whole Process
 
@@ -32,8 +32,10 @@ Here is the process working on `-5 + 3 * 2`, where `~` marks the unary minus:
 ## Template
 
 ```python
-# Copy your tokenize_expression, mark_unary, precedence,
-# infix_to_postfix, and evaluate_postfix functions here
+from lists.evaluate_postfix.evaluate_postfix import evaluate_postfix
+from lists.infix_to_postfix.infix_to_postfix import infix_to_postfix
+from lists.mark_unary.mark_unary import mark_unary
+from lists.tokenize_expression.tokenize_expression import tokenize_expression
 
 
 def evaluate_expression(expr: str) -> float:
