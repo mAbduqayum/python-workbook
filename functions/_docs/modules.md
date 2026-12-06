@@ -1,8 +1,7 @@
 # Creating Your Own Modules
 
 Any `.py` file is a module. Write functions in one file, and you can import
-them into another file in the same folder, using any of the styles from
-[`import.md`](import.md).
+them into another file, using any of the styles from [`import.md`](import.md).
 
 ## Creating a Module
 
@@ -33,6 +32,22 @@ print(geometry.rectangle_area(3, 4))  # 12
 
 The module's file name must be a valid Python name: lowercase letters, digits,
 and underscores, with no spaces (`my_module.py`).
+
+## Importing from Another Folder
+
+When a module sits in a subfolder (called a **package**), join the folder names
+and the file name with dots:
+
+```python
+from shapes.geometry import circle_area
+```
+
+Python looks for `shapes/geometry.py` starting from the folder you run from, or
+from your project root when `pyproject.toml` installs your project's folders as
+packages. This workbook is set up that way, so one exercise can import an
+earlier one across folders, such as
+`from lists.precedence.precedence import precedence` (whereas in a single flat
+folder of `.py` files, that same import is `from precedence import precedence`).
 
 ## The Problem: Code That Runs on Import
 
@@ -131,7 +146,8 @@ random.randint(1, 6)
 
 ## Summary
 
-- Any `.py` file can be imported as a module
+- Any `.py` file can be imported as a module; join subfolder names with dots
+  (`from folder.module import func`)
 - Importing runs the whole file, so put test code under
   `if __name__ == "__main__":`
 - Order a module as imports, constants, functions, then the main guard
