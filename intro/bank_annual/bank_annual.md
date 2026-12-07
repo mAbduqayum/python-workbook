@@ -19,7 +19,3 @@ Enter number of years: 3
 ## Formula
 
 `balance = deposit × (1 + rate/100)^years`
-
-## Note
-
-In Python, use `**` for exponents.

@@ -18,5 +18,8 @@ Write a program that calculates the area of a triangle using Heron's formula giv
 
 ## Formula
 
-- `s = (s1 + s2 + s3) / 2` (semi-perimeter)
-- `Area = √(s × (s - s1) × (s - s2) × (s - s3))`
+`s = (s1 + s2 + s3) / 2`
+
+`Area = √(s × (s - s1) × (s - s2) × (s - s3))`
+
+where `s` is the semi-perimeter.
