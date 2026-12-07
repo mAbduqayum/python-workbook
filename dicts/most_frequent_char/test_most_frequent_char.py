@@ -34,8 +34,7 @@ def test_case_sensitive():
 
 
 def test_with_spaces():
-    result = most_frequent_char("a b c a")
-    assert result in ["a", " "]
+    assert most_frequent_char("a b c a") == " "
 
 
 def test_clear_winner():

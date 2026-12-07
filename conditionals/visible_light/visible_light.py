@@ -1,4 +1,4 @@
-wavelength = int(input())
+wavelength = float(input())
 
 if 380 <= wavelength < 450:
     print("violet")

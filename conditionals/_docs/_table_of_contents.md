@@ -30,6 +30,13 @@ mindmap
             guards
 ```
 
+## Outcomes
+
+- Combine comparisons and Boolean operators (`and`, `or`, `not`) to write clear conditions
+- Choose between branches with `if`, `elif`, `else`, and nested `if` statements
+- Inspect strings and characters with `in`, string methods, `ord()`, and `chr()`
+- Match fixed values and patterns with `match`, `case`, `|`, `_`, and guards
+
 ## Recommended Reading Order
 
 1. [`boolean_operators.md`](boolean_operators.md)

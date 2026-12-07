@@ -6,14 +6,14 @@ Write a program that reads the coefficients `a`, `b`, and `c` (in that order, wi
 
 For equation `ax² + bx + c = 0` (`a ≠ 0`):
 
-- **Discriminant**: `𝚫 = b² - 4ac`
-- **Roots**: `x = (-b ± √𝚫) / (2a)`
+- **Discriminant**: `Δ = b² - 4ac`
+- **Roots**: `x = (-b ± √Δ) / (2a)`
 
 ## Root Cases
 
-- **`𝚫 < 0`**: No real roots
-- **`𝚫 = 0`**: One real root
-- **`𝚫 > 0`**: Two real roots
+- **Δ < 0**: No real roots
+- **Δ = 0**: One real root
+- **Δ > 0**: Two real roots
 
 ## Examples
 

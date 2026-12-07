@@ -1,4 +1,4 @@
-pressure = float(input("Enter pressure (Pascals): "))
+pressure = float(input("Enter pressure (pascals): "))
 volume_liters = float(input("Enter volume (liters): "))
 temp_celsius = float(input("Enter temperature (°C): "))
 temp_kelvin = temp_celsius + 273.15

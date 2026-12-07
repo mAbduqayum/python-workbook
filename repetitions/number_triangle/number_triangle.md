@@ -6,7 +6,7 @@ Create a right triangle pattern using consecutive numbers.
 
 - Read a positive integer `n` from the user
 - Display a right triangle with `n` rows
-- Each row `i` should contain numbers from 1 to i
+- Each row `i` should contain numbers from 1 to `i`
 
 ## Examples
 

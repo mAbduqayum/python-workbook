@@ -80,7 +80,7 @@ KeyError: 'juice'
 - The bottom line says what went wrong: `prices` has no key `'juice'`.
 - The lines above it say where: line 7, inside `total_price`.
 - Above them is the call that got there: line 12, with `["tea", "juice"]`.
-- The first call printed `8`, so the function works when every item has a price.
+- The first call printed "8", so the function works when every item has a price.
   The problem is an item it wasn't prepared for.
 
 **Solution:** A simple check prevents the error, so check first:

@@ -10,9 +10,10 @@ import pytest
         ("100", "50", "50"),
         ("21", "14", "7"),
         ("15", "25", "5"),
+        ("7", "7", "7"),
     ],
 )
 def test_gcd(solution, num1, num2, expected_gcd):
     result = solution.run(input_text=f"{num1}\n{num2}\n")
 
-    assert expected_gcd in result.stdout
+    assert result.stdout.strip() == expected_gcd

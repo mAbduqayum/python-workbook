@@ -44,6 +44,9 @@ EXTERNAL = re.compile(r"^[a-z][a-z0-9+.-]*:", re.IGNORECASE)
 HEADING = re.compile(r"^#{1,6}[ \t]+(.+?)[ \t]*$", re.MULTILINE)
 # A label for a page of this repo; the book's own pages have labels of their own.
 WORKBOOK_LABEL = re.compile(r"\A(?:doc|ex|hint|appendix):")
+BOOK_LABEL = re.compile(
+    r"\A(?:preface|getting-started|where-to-go-next|glossary|references)(?::|\Z)"
+)
 
 # Keywords the code shows as words; and, or, not, in and is come from the
 # syntax tree instead, since `for x in` and `is not` hold them too.
@@ -62,6 +65,7 @@ COMPREHENSIONS = {
     ast.ListComp: "comprehension › list",
     ast.SetComp: "comprehension › set",
     ast.DictComp: "comprehension › dictionary",
+    ast.GeneratorExp: "generator expression",
 }
 LITERALS = {
     ast.List: "list › creating",
@@ -190,18 +194,32 @@ def anchors(markdown: str) -> set[str]:
     return found
 
 
-def stale_labels(entries: list[tuple[str, list[str]]], pages: list[Page]) -> list[str]:
-    """The labels for this repo's pages that name a page or a heading it lacks."""
+def stale_labels(
+    index: dict, entries: list[tuple[str, list[str]]], pages: list[Page]
+) -> list[str]:
+    """Stale workbook labels, unknown label prefixes, and broken "see" links."""
     pages_by_label = by_label(pages)
     text = INDEX.read_text()
     checked = set()
     problems = []
+    for term, value in index.items():
+        if isinstance(value, str):
+            if value == term or value not in index:
+                line = text[: text.find(f'"{value}"')].count("\n") + 1
+                problems.append(
+                    f"index.toml:{line}: {term} points to {value!r}, a term index.toml lacks"
+                )
     for term, labels in entries:
         for label in labels:
-            if label in checked or not WORKBOOK_LABEL.match(label):
+            if label in checked or BOOK_LABEL.match(label):
                 continue
             checked.add(label)
             line = text[: text.find(f'"{label}"')].count("\n") + 1
+            if not WORKBOOK_LABEL.match(label):
+                problems.append(
+                    f"index.toml:{line}: {term} has unknown label prefix in {label!r}"
+                )
+                continue
             page = page_of(label, pages_by_label)
             if page is None:
                 problems.append(
@@ -373,11 +391,23 @@ def terms_used(source: str, terms: set[str]) -> list[tuple[str, int]]:
     for node in ast.walk(tree):
         line = getattr(node, "lineno", None)
         if id(node) in in_hints:
+            if isinstance(node, ast.BinOp) and isinstance(node.op, ast.BitOr):
+                used.append(("union type hint", line))
+            elif isinstance(node, ast.Subscript) and isinstance(node.value, ast.Name):
+                if node.value.id == "list":
+                    used.append(("list › creating", line))
+                elif node.value.id == "tuple":
+                    used.append(("type hint", line))
+                elif node.value.id == "set":
+                    used.append(("set › creating", line))
+                elif node.value.id == "dict":
+                    used.append(("dictionary › creating", line))
             continue
         if isinstance(node, (ast.BinOp, ast.UnaryOp, ast.BoolOp)):
             used.append((OPERATORS.get(type(node.op), ""), line))
         elif isinstance(node, ast.AugAssign):
             used.append(("augmented assignment", line))
+            used.append((OPERATORS.get(type(node.op), ""), line))
             if isinstance(node.op, ast.Add):
                 used.append(("`+=`", line))
         elif isinstance(node, ast.Compare):
@@ -399,8 +429,11 @@ def terms_used(source: str, terms: set[str]) -> list[tuple[str, int]]:
                 used.append((f"`{module}.{node.attr}()`", line))
             elif id(node) in called:
                 used.append((f"`{node.attr}()`", line))
-        elif isinstance(node, ast.Subscript) and isinstance(node.slice, ast.Slice):
-            used.append(("slice", line))
+        elif isinstance(node, ast.Subscript):
+            if isinstance(node.slice, ast.Slice):
+                used.append(("slice", line))
+            else:
+                used.append(("index", line))
         elif type(node) in COMPREHENSIONS:
             used.append((COMPREHENSIONS[type(node)], line))
         elif type(node) in LITERALS and isinstance(
@@ -495,7 +528,8 @@ def report_early(early: dict[str, list[Use]], taught_in: dict[str, Page]) -> Non
 
 
 def main() -> None:
-    entries = index_entries(tomllib.loads(INDEX.read_text()))
+    index = tomllib.loads(INDEX.read_text())
+    entries = index_entries(index)
     pages = reading_order()
     taught_in = teaching_pages(entries, pages)
     terms = set(taught_in)
@@ -507,7 +541,7 @@ def main() -> None:
                 early.setdefault(use.term, []).append(use)
     report_early(early, taught_in)
 
-    stale = stale_labels(entries, pages)
+    stale = stale_labels(index, entries, pages)
     if stale:
         print(
             f"Index: {len(stale)} label(s) for a heading that is gone", file=sys.stderr

@@ -115,7 +115,7 @@ o
 
 ### Printing on the Same Line
 
-Use `end=""` parameter to prevent newline:
+Use the `end` parameter to prevent a newline:
 
 ```python
 # Print numbers on one line
@@ -125,7 +125,7 @@ print()  # Newline at the end
 # Output: 1 2 3 4 5
 ```
 
-### Using sep Parameter
+### Using the `sep` Parameter
 
 ```python
 # sep separates multiple arguments in a single print call

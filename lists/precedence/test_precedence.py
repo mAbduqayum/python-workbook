@@ -19,6 +19,11 @@ pytestmark = pytest.mark.skipif(
         ("/", 2),
         ("^", 3),
         ("~", 4),
+        ("(", -1),
+        (")", -1),
+        ("5", -1),
+        ("", -1),
+        ("%", -1),
     ],
 )
 def test_precedence(op, expected):

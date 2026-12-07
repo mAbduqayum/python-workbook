@@ -2,23 +2,23 @@
 
 ## String Operations for Conditional Logic
 
-| Operation     | Example                                                                     | Purpose                                               |
-|---------------|-----------------------------------------------------------------------------|-------------------------------------------------------|
-| `==` operator | `"cat" == "dog"` # `False`<br>`"cat" == "cat"` # `True`                     | Compare strings for exact equality                    |
-| `in` operator | `"a" in "hello"` # `False`<br>`"e" in "hello"` # `True`                     | Check if character/substring exists in string         |
-| Unpacking     | `a, b = "hi"` # `a="h", b="i"`<br>`x, y, z = "cat"` # `x="c", y="a", z="t"` | Extract characters by unpacking string into variables |
-| `len()`       | `len("hello")` # `5`                                                        | Get the number of characters in a string              |
-| `ord()`       | `ord("A")` # `65`                                                           | Convert character to ASCII numeric value              |
-| `chr()`       | `chr(65)` # `"A"`                                                           | Convert ASCII numeric value to character              |
+| Operation     | Example                              | Result                                  | Purpose                                        |
+|---------------|--------------------------------------|-----------------------------------------|------------------------------------------------|
+| `==` operator | `"cat" == "dog"`<br>`"cat" == "cat"` | `False`<br>`True`                       | Compare strings for exact equality             |
+| `in` operator | `"a" in "hello"`<br>`"e" in "hello"` | `False`<br>`True`                       | Check if character/substring exists in string  |
+| Unpacking     | `a, b = "hi"`<br>`x, y, z = "cat"`   | `a="h", b="i"`<br>`x="c", y="a", z="t"` | Extract characters by unpacking into variables |
+| `len()`       | `len("hello")`                       | `5`                                     | Get the number of characters in a string       |
+| `ord()`       | `ord("A")`                           | `65`                                    | Convert character to ASCII/Unicode code        |
+| `chr()`       | `chr(65)`                            | `"A"`                                   | Convert ASCII/Unicode code to character        |
 
 ## String Methods
 
-| Method       | Example                                                                            | Purpose                                                 |
-|--------------|------------------------------------------------------------------------------------|---------------------------------------------------------|
-| `.lower()`   | `"Hello".lower()` # `"hello"`                                                      | Convert to lowercase for case-insensitive comparisons   |
-| `.upper()`   | `"hello".upper()` # `"HELLO"`                                                      | Convert to uppercase                                    |
-| `.title()`   | `"hello WORLD".title()` # `"Hello World"`                                          | Capitalize each word's first letter, lowercase the rest |
-| `.isdigit()` | `"5".isdigit()` # `True`<br>`"a".isdigit()` # `False`                              | Check if character is a digit (0-9)                     |
-| `.isalpha()` | `"a".isalpha()` # `True`<br>`"5".isalpha()` # `False`                              | Check if character is a letter (a-z, A-Z)               |
-| `.isalnum()` | `"a5".isalnum()` # `True`<br>`"a!".isalnum()` # `False`                            | Check if string contains only letters and digits        |
-| `.isspace()` | `" ".isspace()` # `True`<br>`"\t".isspace()` # `True`<br>`"a".isspace()` # `False` | Check if character is whitespace (space, tab, etc.)     |
+| Method       | Example                                                | Result                      | Purpose                                                 |
+|--------------|--------------------------------------------------------|-----------------------------|---------------------------------------------------------|
+| `.lower()`   | `"Hello".lower()`                                      | `"hello"`                   | Convert to lowercase for case-insensitive comparisons   |
+| `.upper()`   | `"hello".upper()`                                      | `"HELLO"`                   | Convert to uppercase                                    |
+| `.title()`   | `"hello WORLD".title()`                                | `"Hello World"`             | Capitalize each word's first letter, lowercase the rest |
+| `.isdigit()` | `"5".isdigit()`<br>`"a".isdigit()`                     | `True`<br>`False`           | Check if non-empty string is all digits                 |
+| `.isalpha()` | `"a".isalpha()`<br>`"5".isalpha()`                     | `True`<br>`False`           | Check if non-empty string is all letters                |
+| `.isalnum()` | `"a5".isalnum()`<br>`"a!".isalnum()`                   | `True`<br>`False`           | Check if non-empty string is all letters or digits      |
+| `.isspace()` | `" ".isspace()`<br>`"\t".isspace()`<br>`"a".isspace()` | `True`<br>`True`<br>`False` | Check if non-empty string is all whitespace             |

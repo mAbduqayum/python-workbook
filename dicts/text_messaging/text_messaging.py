@@ -1,4 +1,4 @@
-T9_KEYPAD = {
+KEYPAD = {
     "A": "2",
     "B": "22",
     "C": "222",
@@ -38,14 +38,14 @@ def text_messaging(message: str) -> str:
     message = message.upper()
     result = ""
     for char in message:
-        if char in T9_KEYPAD:
-            result = result + T9_KEYPAD[char]
+        if char in KEYPAD:
+            result = result + KEYPAD[char]
     return result
 
 
 def text_messaging2(message: str) -> str:
     message = message.upper()
-    return "".join(T9_KEYPAD.get(char, "") for char in message)
+    return "".join(KEYPAD.get(char, "") for char in message)
 
 
 if __name__ == "__main__":

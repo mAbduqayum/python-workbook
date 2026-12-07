@@ -13,7 +13,9 @@ Solve the [`precedence`](../precedence/precedence.md) exercise first. The
 algorithm needs it to decide which operator binds tighter, and you can import
 the function you already wrote rather than writing it a second time. (If you
 keep your `.py` files in one flat folder instead of this workbook's subfolders,
-write `from precedence import precedence`.)
+write `from precedence import precedence`, and name the file `precedence.py`
+rather than `29_precedence.py` because imported module filenames must start with
+a letter, not a digit.)
 
 ## Template
 

@@ -15,6 +15,10 @@ import pytest
         (12, 5, 12, "isosceles"),
         (100, 100, 100, "equilateral"),
         (13, 14, 15, "scalene"),
+        (8, 5, 5, "isosceles"),
+        (2.5, 2.5, 2.5, "equilateral"),
+        (3.5, 4.5, 4.5, "isosceles"),
+        (2.5, 3.5, 4.5, "scalene"),
     ],
 )
 def test_triangle_classify(solution, side1, side2, side3, expected_output):

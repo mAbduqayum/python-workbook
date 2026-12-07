@@ -1,4 +1,4 @@
-from typing import Callable
+from collections.abc import Callable
 
 
 def filter_list(l: list, condition: Callable) -> list:

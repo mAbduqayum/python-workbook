@@ -31,7 +31,10 @@ print(geometry.rectangle_area(3, 4))  # 12
 ```
 
 The module's file name must be a valid Python name: lowercase letters, digits,
-and underscores, with no spaces (`my_module.py`).
+and underscores, with no spaces (`my_module.py`). Just like variable names, a
+module file name cannot start with a digit, so `01_hello.py` cannot be imported.
+If you plan to import a file from another script, start its name with a letter
+(for example, `precedence.py` instead of `25_precedence.py`).
 
 ## Importing from Another Folder
 
@@ -42,12 +45,13 @@ and the file name with dots:
 from shapes.geometry import circle_area
 ```
 
-Python looks for `shapes/geometry.py` starting from the folder you run from, or
-from your project root when `pyproject.toml` installs your project's folders as
-packages. This workbook is set up that way, so one exercise can import an
-earlier one across folders, such as
-`from lists.precedence.precedence import precedence` (whereas in a single flat
-folder of `.py` files, that same import is `from precedence import precedence`).
+Python looks for `shapes/geometry.py` starting from the folder containing the
+script you are running (or the current folder in interactive mode), or from your
+project root when `pyproject.toml` installs your project's folders as packages.
+This workbook is set up that way, so one exercise can import an earlier one
+across folders, such as `from lists.precedence.precedence import precedence`
+(whereas in a single flat folder of `.py` files, that same import is
+`from precedence import precedence`).
 
 ## The Problem: Code That Runs on Import
 

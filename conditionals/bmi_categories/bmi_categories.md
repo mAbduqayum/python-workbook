@@ -4,12 +4,12 @@ Write a program that reads a person's height in meters, then their weight in kil
 
 ## BMI Categories
 
-| BMI Range           | Category      |
-|---------------------|---------------|
-| `BMI < 18.5`        | underweight   |
-| `18.5 ≤ BMI < 25.0` | normal weight |
-| `25.0 ≤ BMI < 30.0` | overweight    |
-| `BMI ≥ 30.0`        | obese         |
+| BMI Range         | Category      |
+|-------------------|---------------|
+| BMI < 18.5        | underweight   |
+| 18.5 ≤ BMI < 25.0 | normal weight |
+| 25.0 ≤ BMI < 30.0 | overweight    |
+| BMI ≥ 30.0        | obese         |
 
 ## Examples
 
@@ -26,4 +26,4 @@ normal weight
 
 ## Formula
 
-`BMI = weight (kg) / height² (m²)`
+`BMI = weight / height²` (with weight in kg and height in meters)

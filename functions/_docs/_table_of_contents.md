@@ -32,6 +32,13 @@ mindmap
             reusable
 ```
 
+## Outcomes
+
+- Define reusable functions with parameters, default values, and `return` statements
+- Document functions with type hints and docstrings, and distinguish local from global scope
+- Structure functions around clean patterns like calculations, Boolean checks, and early returns
+- Import built-in and custom modules, and guard runnable code with `if __name__ == "__main__"`
+
 ## Recommended Reading Order
 
 1. [`function_basics.md`](function_basics.md)

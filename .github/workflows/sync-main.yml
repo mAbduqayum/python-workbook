@@ -49,8 +49,10 @@ jobs:
           # An exercise is named after its directory, so its solution script is
           # exactly <topic>/<exercise>/<exercise>.py.
           is_solution_script() {
-            local exercise_dir="${1%/*}"
-            [ "$1" = "$exercise_dir/${exercise_dir##*/}.py" ]
+            local topic="${1%%/*}"
+            local rest="${1#*/}"
+            local exercise="${rest%%/*}"
+            [ "$rest" != "$1" ] && [ "$1" = "$topic/$exercise/$exercise.py" ]
           }
 
           git fetch origin solutions main

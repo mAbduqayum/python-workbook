@@ -47,3 +47,23 @@ class TestHead:
         head(str(test_file), 1)
         captured = capsys.readouterr()
         assert captured.out == "Only line\n"
+
+    def test_zero_lines(self, tmp_path, capsys):
+        test_file = tmp_path / "test.txt"
+        test_file.write_text("Line 1\nLine 2\nLine 3\n")
+        head(str(test_file), 0)
+        captured = capsys.readouterr()
+        assert captured.out == ""
+
+    def test_negative_lines(self, tmp_path, capsys):
+        test_file = tmp_path / "test.txt"
+        test_file.write_text("Line 1\nLine 2\nLine 3\n")
+        head(str(test_file), -3)
+        captured = capsys.readouterr()
+        assert captured.out == ""
+
+    @pytest.mark.parametrize("n", [3, 0, -1])
+    def test_missing_file(self, tmp_path, n):
+        missing = tmp_path / "does_not_exist.txt"
+        with pytest.raises(FileNotFoundError):
+            head(str(missing), n)

@@ -6,7 +6,8 @@ Deal cards from a deck to multiple players.
 
 - Create a function `deal_hands(deck, num_players, cards_per_player)`
 - Return a list of hands, where each hand is a list of cards
-- Each player receives the specified number of cards from the deck
+- Deal in contiguous chunks from the start of `deck`: the first player gets the first `cards_per_player` cards, the second gets the next `cards_per_player` cards, and so on
+- Leave `deck` unchanged; any leftover cards beyond `num_players * cards_per_player` are not dealt
 - Assume the deck has enough cards: `len(deck) >= num_players * cards_per_player`
 
 ## Template

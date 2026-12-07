@@ -20,4 +20,6 @@ Enter number of years: 3
 
 `balance = deposit × (1 + rate/100)^years`
 
-Here `^` means "to the power of", which Python writes as `**`.
+## Note
+
+In Python, use `**` for exponents.

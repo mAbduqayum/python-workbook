@@ -16,6 +16,8 @@ import pytest
         (1, 1, 178, "obtuse triangle"),
         (30, 30, 120, "obtuse triangle"),
         (45, 60, 75, "acute triangle"),
+        (45, 90, 45, "right triangle"),
+        (30, 120, 30, "obtuse triangle"),
         (90, 90, 90, "invalid triangle"),
         (50, 60, 80, "invalid triangle"),
     ],

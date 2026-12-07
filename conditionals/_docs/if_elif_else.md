@@ -118,9 +118,7 @@ flowchart TD
 
 ## Nested If Statements
 
-The body of any `if` part, elif part or else part of any type of if statement can contain (almost) any Python statement,
-including another if, if-else, if-elif or if-elif-else statement. When one if statement (of any type) appears in the
-body of another `if` statement (of any type) the if statements are said to be nested.
+The body of any `if`, `elif`, or `else` branch can contain almost any Python statement, including another `if`, `if-else`, `if-elif`, or `if-elif-else` statement. When one `if` statement appears inside another `if` statement, they are called nested `if` statements.
 
 ### Example: Nested If Statement
 
@@ -151,7 +149,7 @@ print(result)
 ## Summary
 
 Decision making constructs are essential for creating programs that can respond to different inputs and conditions. The
-key concepts covered in this chapter are:
+key concepts covered in this section are:
 
 - **If statements**: Execute code only when a condition is true
 - **If-else statements**: Execute one of two code blocks based on a condition

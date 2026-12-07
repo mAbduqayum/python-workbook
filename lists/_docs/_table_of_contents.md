@@ -35,7 +35,11 @@ mindmap
         Copying
             Shallow copy
             Deep copy
-            References
+            Names & Objects
+            is vs ==
+        Tuples
+            Immutable
+            Unpacking
         Nested Lists
             2D arrays
             Matrices

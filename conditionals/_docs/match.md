@@ -128,8 +128,8 @@ match temperature:
         print("hot")
 ```
 
-Cases are checked from top to bottom, so `cold` doesn't need `0 <= temp`:
-any temperature below 0 already matched `freezing`.
+Cases are checked from top to bottom, so the "cold" case doesn't need `0 <= temp`:
+any temperature below 0 already matched the "freezing" case.
 
 Guards work, but when every case is a guard, as here, an `if-elif` chain
 says the same thing more simply:

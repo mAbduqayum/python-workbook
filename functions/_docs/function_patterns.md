@@ -15,7 +15,7 @@ def calculate_hypotenuse(a: float, b: float) -> float:
     """Calculate hypotenuse using Pythagorean theorem."""
     return math.sqrt(a ** 2 + b ** 2)
 
-print(calculate_circle_area(5))     # 78.54...
+print(calculate_circle_area(5))     # 78.5398...
 print(calculate_hypotenuse(3, 4))   # 5.0
 ```
 

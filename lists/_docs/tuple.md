@@ -154,5 +154,7 @@ print(low, high)  # 1 9
 | Typical use        | Many values of one kind: scores, names | A fixed group of values: a point, a date  |
 | Dictionary key     | No                                     | Yes, if everything inside is immutable    |
 
+(You'll meet dictionaries in the Dictionaries chapter; being immutable is what lets a tuple work as a dictionary key.)
+
 **Rule of thumb**: if the values will be added to, removed or reordered, use a list. If they belong together as one
 fixed record, use a tuple.

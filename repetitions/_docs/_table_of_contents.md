@@ -29,11 +29,22 @@ mindmap
             break
             continue
             break in nested loops
+        Random
+            random module
+            randint
+            choice
         Pitfalls
             infinite loops
             off-by-one
             changing the loop variable
 ```
+
+## Outcomes
+
+- Repeat work with `for` loops over ranges and strings, and `while` loops for unknown counts
+- Apply core loop patterns: counters, accumulators, best-so-far, sentinels, flags, and digit stripping
+- Build strings character by character and write nested loops for tables and patterns
+- Control loops with `break` and `continue`, and generate random values with `random`
 
 ## Recommended Reading Order
 

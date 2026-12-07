@@ -19,6 +19,13 @@ mindmap
             permutations
 ```
 
+## Outcomes
+
+- Break a problem into a base case and a smaller recursive case that reaches it
+- Trace recursive calls on the call stack and spot infinite recursion or missing base cases
+- Choose between recursion and iteration, and speed up repeated subproblems with memoization
+- Apply recursion to nested lists, binary search, backtracking, and string transformations
+
 ## Recommended Reading Order
 
 1. [`what_is_recursion.md`](what_is_recursion.md) - Math definition, first code

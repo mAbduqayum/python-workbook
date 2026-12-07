@@ -422,7 +422,8 @@ def agrees(claim: str, forms: list[str], any_order: bool = False) -> bool:
 def is_prose(claim: str, forms: list[str]) -> bool:
     """A comment that describes a line rather than show what it gives.
 
-    It uses a word that none of the line's outputs has.
+    It uses a word that none of the line's outputs has. A Python literal
+    such as `"wrong"` or `['a']` is a claimed output, never prose.
     """
     shown = " ".join(forms).lower()
     core = LEADING_VERB.sub("", claim)
@@ -430,6 +431,11 @@ def is_prose(claim: str, forms: list[str]) -> bool:
         if explanation.start() > 0:
             core = core[: explanation.start()]
             break
+    stripped = core.strip()
+    if stripped and all(
+        literal(part.strip())[0] for part in ALTERNATIVE.split(stripped)
+    ):
+        return False
     for word in WORD.findall(core):
         if word.lower() in ("true", "false", "none", "or"):
             continue
@@ -799,9 +805,10 @@ def forget_modules_in(folder: Path) -> None:
 def run_file(
     page: Page, name: str, source: str, start: int, markdown: str, block_end: int
 ) -> None:
-    """Save a block labeled **File:** to the page's folder, and run it if it is main.py."""
+    """Save a block labeled **File:** to the page's folder, syntax-check it, and run main.py."""
     (page.folder / name).write_text(source)
     if name != "main.py":
+        parse_block(page, source, start)
         return
     forget_modules_in(page.folder)
     program = Page(page.path, {"__name__": "__main__"}, page.folder)

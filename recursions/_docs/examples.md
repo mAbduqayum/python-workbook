@@ -52,14 +52,14 @@ print(sum_to_n(5))  # 15
 
 ## Example 3: Count Digits
 
-**Question:** How many digits in 12345?
+**Question:** How many digits are in 12345?
 
 **Thinking:**
 
-- 12345 has same digits as 1234, plus one more
-- 1234 has same digits as 123, plus one more
+- 12345 has 1 more digit than 1234
+- 1234 has 1 more digit than 123
 - ...
-- Single digit (0-9) has 1 digit
+- A single digit (0-9) has 1 digit
 
 **Solution:**
 

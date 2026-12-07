@@ -31,7 +31,21 @@ pytestmark = pytest.mark.skipif(
             3,
             [["A", "B", "C"], ["D", "E", "F"], ["G", "H", "I"]],
         ),
+        (
+            ["2H", "3H", "4H", "5H", "6H", "7H", "8H"],
+            2,
+            2,
+            [["2H", "3H"], ["4H", "5H"]],
+        ),
+        (
+            ["A", "B", "C", "D", "E"],
+            1,
+            2,
+            [["A", "B"]],
+        ),
     ],
 )
 def test_deal_hands(deck, num_players, cards_per_player, expected):
+    original = deck.copy()
     assert deal_hands(deck, num_players, cards_per_player) == expected
+    assert deck == original, "deck should not be modified"

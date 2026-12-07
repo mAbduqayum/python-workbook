@@ -1,4 +1,4 @@
-# F-String Formatting Advanced
+# Advanced F-String Formatting
 
 Formatting features for lining up output and making numbers easier to read.
 

@@ -109,10 +109,10 @@ while n > 0:
 
 | `n`    | Prints `n % 10` | `n // 10` |
 |--------|-----------------|-----------|
-| `4071` | `1`             | `407`     |
-| `407`  | `7`             | `40`      |
-| `40`   | `0`             | `4`       |
-| `4`    | `4`             | `0`       |
+| `4071` | 1               | `407`     |
+| `407`  | 7               | `40`      |
+| `40`   | 0               | `4`       |
+| `4`    | 4               | `0`       |
 
 > **Note:** The loop never runs when `n` is `0` or negative. Handle `0` on its
 > own if it matters, and strip the digits of `abs(n)` for a negative number.

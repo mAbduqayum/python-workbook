@@ -6,7 +6,7 @@ Find two numbers that add up to a target value.
 
 Write a function `two_sum(nums, target)` that finds two numbers in the list that add up to the target value.
 
-- Return the indices of the two numbers as a list `[index1, index2]`
+- Return the indices of the two numbers as a list `[index1, index2]` with the smaller index first (`index1 < index2`)
 - Return `None` if no two numbers add up to the target
 - You cannot use the same element twice
 - There may be multiple valid answers; return any one of them

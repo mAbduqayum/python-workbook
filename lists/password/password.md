@@ -15,3 +15,17 @@ Write a function that generates a random password.
 | Call           | Returns                      |
 |----------------|------------------------------|
 | `password(12)` | random 12-character password |
+
+## Template
+
+```python
+def password(length: int) -> str:
+    pass
+
+
+if __name__ == "__main__":
+    # Test your function
+    print(password(8))   # Random 8-character password
+    print(password(12))  # Random 12-character password
+    print(password(16))  # Random 16-character password
+```

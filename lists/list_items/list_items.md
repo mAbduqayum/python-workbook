@@ -5,15 +5,15 @@ Create three functions to get the first, middle, and last items from a list.
 ## Template
 
 ```python
-def first_item(items):
+def first_item(items: list):
     pass
 
 
-def mid_item(items):
+def mid_item(items: list):
     pass
 
 
-def last_item(items):
+def last_item(items: list):
     pass
 
 

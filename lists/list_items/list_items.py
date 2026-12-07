@@ -1,12 +1,12 @@
-def first_item(items):
+def first_item(items: list):
     return items[0]
 
 
-def mid_item(items):
+def mid_item(items: list):
     return items[len(items) // 2]
 
 
-def last_item(items):
+def last_item(items: list):
     return items[-1]
 
 

@@ -27,5 +27,5 @@ if __name__ == "__main__":
 - The dictionary file contains one valid word per line
 - Comparison is case-insensitive
 - Strip punctuation from words before checking (`.,!?;:'"`)
-- Return a list of unique misspelled words (no duplicates), in lowercase
+- Return a list of unique misspelled words (no duplicates), in lowercase and sorted alphabetically
 - Tokens that are only punctuation are ignored

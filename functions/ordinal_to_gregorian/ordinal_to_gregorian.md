@@ -1,11 +1,11 @@
 # Ordinal to Gregorian Date
 
-Write a function that converts an ordinal date (year + day of year) to Gregorian date (year, month, day).
+Write a function that converts an ordinal date (year + day of year) to a Gregorian date (year, month, day).
 
 ## Task
 
 - Create a function `ordinal_to_gregorian(year, day_of_year)`
-- Return a tuple (year, month, day)
+- Return a tuple `(year, month, day)`
 
 ## Examples
 

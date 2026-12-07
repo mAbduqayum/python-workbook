@@ -14,6 +14,8 @@ import pytest
         (0, 0, 1, "yes"),
         (-1, -1, 5, "yes"),
         (-2, 3, -2, "yes"),
+        (3, 5, 5, "yes"),
+        (1, -4, -4, "yes"),
     ],
 )
 def test_two_equal(solution, a, b, c, expected_output):

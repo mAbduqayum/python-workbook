@@ -1,5 +1,5 @@
 def is_int(s: str) -> bool:
-    if not s:
+    if s == "":
         return False
 
     start = 0

@@ -17,14 +17,18 @@ def most_frequent_char(text: str) -> str:
 
 
 def most_frequent_char2(text: str) -> str:
-    if not text:
-        return ""
-
     freq = {}
     for char in text:
         freq[char] = freq.get(char, 0) + 1
 
-    return max(freq, key=freq.get)
+    max_char = ""
+    max_count = 0
+    for char, count in freq.items():
+        if count > max_count:
+            max_count = count
+            max_char = char
+
+    return max_char
 
 
 if __name__ == "__main__":

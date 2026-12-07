@@ -51,6 +51,16 @@ class TestSpellChecker:
 
         assert result == ["helo", "wrld", "xyz"]
 
+    def test_sorted_alphabetically(self, tmp_path):
+        dict_file = tmp_path / "dict.txt"
+        text_file = tmp_path / "text.txt"
+        dict_file.write_text("hello\nworld\n")
+        text_file.write_text("zebra hello apple mango\n")
+
+        result = spell_checker(str(text_file), str(dict_file))
+
+        assert result == ["apple", "mango", "zebra"]
+
     def test_no_duplicates(self, tmp_path):
         dict_file = tmp_path / "dict.txt"
         text_file = tmp_path / "text.txt"

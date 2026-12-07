@@ -1,6 +1,6 @@
 # Note to Frequency
 
-Write a program that reads the name of a musical note from the user (case-insensitive) and displays the note's frequency. Support all notes from C0 to C8: the table below lists the 4th octave, and each octave up doubles the frequency (each octave down halves it).
+Write a program that reads the name of a musical note from the user (case-insensitive) and displays the note's frequency. Support all notes from C0 to C8: the table lists the 4th octave, and each octave up doubles the frequency (each octave down halves it).
 
 ## Note Frequencies (4th Octave)
 

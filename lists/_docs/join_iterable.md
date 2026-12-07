@@ -42,7 +42,7 @@ it.
 
 > **Note: join() is a string method, not a list method**
 >
-> Notice that `join()` is called on the separator string, not on the list: `separator.join(list)`. This might seem
+> Notice that `join()` is called on the separator string, not on the list: `separator.join(items)`. This might seem
 > backward at first, but it makes sense because:
 >
 > - The separator is a string, and `join()` is a string method
@@ -51,7 +51,7 @@ it.
 >
 > **Common mistake**: `my_list.join(",")` will cause an AttributeError! Use `",".join(my_list)` instead.
 
-## Why join() Instead of += ?
+## Why join() Instead of +=?
 
 Big O notation describes how the work grows with the size of the input, n.
 O(1) is the same work however big n gets, O(n) is work that grows in step with

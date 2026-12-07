@@ -1,9 +1,13 @@
 import pytest
 
 try:
-    from element_lookup import load_elements, lookup_element
+    from element_lookup import load_elements
 except ImportError:
     load_elements = None
+
+try:
+    from element_lookup import lookup_element
+except ImportError:
     lookup_element = None
 
 
@@ -45,64 +49,78 @@ class TestLoadElements:
 
 @pytest.mark.skipif(lookup_element is None, reason="lookup_element not implemented")
 class TestLookupElement:
-    def test_lookup_by_number(self, tmp_path):
-        test_file = tmp_path / "elements.txt"
-        test_file.write_text("1 H Hydrogen\n")
-        elements = load_elements(str(test_file))
+    def test_lookup_by_number(self):
+        elements = {
+            "by_number": {"1": "Hydrogen"},
+            "by_symbol": {"h": "Hydrogen"},
+            "by_name": {"hydrogen": "Hydrogen"},
+        }
 
         result = lookup_element(elements, "1")
 
         assert result == "Hydrogen"
 
-    def test_lookup_by_symbol(self, tmp_path):
-        test_file = tmp_path / "elements.txt"
-        test_file.write_text("2 He Helium\n")
-        elements = load_elements(str(test_file))
+    def test_lookup_by_symbol(self):
+        elements = {
+            "by_number": {"2": "Helium"},
+            "by_symbol": {"he": "Helium"},
+            "by_name": {"helium": "Helium"},
+        }
 
         result = lookup_element(elements, "He")
 
         assert result == "Helium"
 
-    def test_lookup_by_symbol_case_insensitive(self, tmp_path):
-        test_file = tmp_path / "elements.txt"
-        test_file.write_text("2 He Helium\n")
-        elements = load_elements(str(test_file))
+    def test_lookup_by_symbol_case_insensitive(self):
+        elements = {
+            "by_number": {"2": "Helium"},
+            "by_symbol": {"he": "Helium"},
+            "by_name": {"helium": "Helium"},
+        }
 
         result = lookup_element(elements, "he")
 
         assert result == "Helium"
 
-    def test_lookup_by_name(self, tmp_path):
-        test_file = tmp_path / "elements.txt"
-        test_file.write_text("6 C Carbon\n")
-        elements = load_elements(str(test_file))
+    def test_lookup_by_name(self):
+        elements = {
+            "by_number": {"6": "Carbon"},
+            "by_symbol": {"c": "Carbon"},
+            "by_name": {"carbon": "Carbon"},
+        }
 
         result = lookup_element(elements, "Carbon")
 
         assert result == "Carbon"
 
-    def test_lookup_by_name_case_insensitive(self, tmp_path):
-        test_file = tmp_path / "elements.txt"
-        test_file.write_text("6 C Carbon\n")
-        elements = load_elements(str(test_file))
+    def test_lookup_by_name_case_insensitive(self):
+        elements = {
+            "by_number": {"6": "Carbon"},
+            "by_symbol": {"c": "Carbon"},
+            "by_name": {"carbon": "Carbon"},
+        }
 
         result = lookup_element(elements, "carbon")
 
         assert result == "Carbon"
 
-    def test_lookup_not_found(self, tmp_path):
-        test_file = tmp_path / "elements.txt"
-        test_file.write_text("1 H Hydrogen\n")
-        elements = load_elements(str(test_file))
+    def test_lookup_not_found(self):
+        elements = {
+            "by_number": {"1": "Hydrogen"},
+            "by_symbol": {"h": "Hydrogen"},
+            "by_name": {"hydrogen": "Hydrogen"},
+        }
 
         result = lookup_element(elements, "99")
 
         assert result is None
 
-    def test_lookup_multiple_elements(self, tmp_path):
-        test_file = tmp_path / "elements.txt"
-        test_file.write_text("1 H Hydrogen\n2 He Helium\n6 C Carbon\n")
-        elements = load_elements(str(test_file))
+    def test_lookup_multiple_elements(self):
+        elements = {
+            "by_number": {"1": "Hydrogen", "2": "Helium", "6": "Carbon"},
+            "by_symbol": {"h": "Hydrogen", "he": "Helium", "c": "Carbon"},
+            "by_name": {"hydrogen": "Hydrogen", "helium": "Helium", "carbon": "Carbon"},
+        }
 
         assert lookup_element(elements, "1") == "Hydrogen"
         assert lookup_element(elements, "He") == "Helium"

@@ -58,24 +58,26 @@ Lists are **mutable** (can be changed after creation).
 
 > **Note: What does "mutable" mean?**
 >
-> Mutable means the list can be modified after creation-you can add, remove, or change elements without creating a new
+> Mutable means the list can be modified after creation; you can add, remove, or change elements without creating a new
 > list. This is different from immutable types like strings or tuples, which cannot be changed once created.
 >
 > **Important**: When you modify a list, all variables pointing to that list see the change. This is why understanding
 > list copying (covered later) is crucial to avoid unexpected bugs.
 
-These methods change the list itself. They return `None`, except `pop()`, which returns the item it removed:
+These methods change the list itself. They return `None`, except `pop()`, which takes an optional index (defaulting to
+the last item, `-1`) and returns the item it removed:
 
-| Method         | Description                 | Example                 | List after     |
-|----------------|-----------------------------|-------------------------|----------------|
-| `append(x)`    | Add x to end                | `[1, 2].append(3)`      | `[1, 2, 3]`    |
-| `insert(i, x)` | Insert x at index i         | `[1, 3].insert(1, 2)`   | `[1, 2, 3]`    |
-| `extend(iter)` | Add all items from iterable | `[1, 2].extend([3, 4])` | `[1, 2, 3, 4]` |
-| `remove(x)`    | Remove first x              | `[1, 2, 1].remove(1)`   | `[2, 1]`       |
-| `pop(i)`       | Remove and return item at i | `[1, 2, 3].pop(1)`      | `[1, 3]`       |
-| `sort()`       | Sort in place               | `[3, 1, 2].sort()`      | `[1, 2, 3]`    |
-| `reverse()`    | Reverse in place            | `[1, 2, 3].reverse()`   | `[3, 2, 1]`    |
-| `clear()`      | Remove all items            | `[1, 2].clear()`        | `[]`           |
+| Method         | Description                            | Example                 | List after     |
+|----------------|----------------------------------------|-------------------------|----------------|
+| `append(x)`    | Add x to end                           | `[1, 2].append(3)`      | `[1, 2, 3]`    |
+| `insert(i, x)` | Insert x at index i                    | `[1, 3].insert(1, 2)`   | `[1, 2, 3]`    |
+| `extend(iter)` | Add all items from iterable            | `[1, 2].extend([3, 4])` | `[1, 2, 3, 4]` |
+| `remove(x)`    | Remove first x                         | `[1, 2, 1].remove(1)`   | `[2, 1]`       |
+| `pop()`        | Remove and return last item (index -1) | `[1, 2, 3].pop()`       | `[1, 2]`       |
+| `pop(i)`       | Remove and return item at index i      | `[1, 2, 3].pop(1)`      | `[1, 3]`       |
+| `sort()`       | Sort in place                          | `[3, 1, 2].sort()`      | `[1, 2, 3]`    |
+| `reverse()`    | Reverse in place                       | `[1, 2, 3].reverse()`   | `[3, 2, 1]`    |
+| `clear()`      | Remove all items                       | `[1, 2].clear()`        | `[]`           |
 
 These methods leave the list as it is and return a value:
 
@@ -89,9 +91,9 @@ These methods leave the list as it is and return a value:
 >
 > These return a new value without changing the original:
 >
-> - `sorted(list)` returns a new sorted list (vs `list.sort()` which sorts in-place)
-> - `list[:]` creates a copy (vs assignment which creates a reference)
-> - `reversed(list)` returns an iterator (vs `list.reverse()` which reverses in-place)
+> - `sorted(numbers)` returns a new sorted list (vs `numbers.sort()` which sorts in-place)
+> - `numbers[:]` creates a copy (vs assignment which creates a reference)
+> - `reversed(numbers)` returns an iterator (vs `numbers.reverse()` which reverses in-place)
 >
 > **Common mistake**: Writing `numbers = numbers.sort()` will set `numbers` to `None` because `sort()` returns `None`!
 

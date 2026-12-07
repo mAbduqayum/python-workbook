@@ -2,7 +2,7 @@
 
 Write a function that evaluates password strength.
 
-You rated passwords as a program in [Password Strength](../../repetitions/password_strength/password_strength.md); now make it a function that uses the criteria below.
+You rated passwords as a program in [Password Strength](../../repetitions/password_strength/password_strength.md); now make it a function using the criteria in this exercise.
 
 ## Task
 

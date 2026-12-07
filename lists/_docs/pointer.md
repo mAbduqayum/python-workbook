@@ -79,6 +79,8 @@ object can never change after it is created.
 | `str`   | No       | `"hello"`         |
 | `tuple` | No       | `(1, 2, 3)`       |
 
+(You'll meet `tuple` later in this chapter, and `set` and `dict` in the next two chapters.)
+
 With an immutable object, aliases are harmless. "Changing" the variable creates a new object and points the name at
 it; every other name still points to the old one:
 

@@ -5,6 +5,7 @@ import pytest
     "year, month, day, expected_output",
     [
         (1900, 2, 28, "1900 3 1"),  # Non-leap year (divisible by 100, not 400)
+        (2000, 2, 28, "2000 2 29"),  # Leap year February (divisible by 400)
         (2000, 2, 29, "2000 3 1"),  # Leap year (divisible by 400)
         (2001, 1, 1, "2001 1 2"),  # Regular day in January
         (2004, 2, 29, "2004 3 1"),  # Leap year (divisible by 4)

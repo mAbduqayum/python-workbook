@@ -18,6 +18,9 @@ import pytest
         (3, 2, 1, "no real roots"),  # No real roots
         (1, 0, 0, "0.00"),  # One root: 0
         (1, -7, 12, "3.00 4.00"),  # Two roots: 3, 4
+        (-1, 5, -6, "2.00 3.00"),  # Negative a, smallest root first
+        (-1, 1, 6, "-2.00 3.00"),  # Negative a with opposite-sign roots
+        (1, -3, 1, "0.38 2.62"),  # Irrational roots rounded to 2 decimal places
     ],
 )
 def test_quadratic_roots(solution, a, b, c, expected_output):
