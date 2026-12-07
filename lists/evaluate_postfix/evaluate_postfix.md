@@ -5,8 +5,10 @@ Evaluate a postfix expression and return the result.
 ## Task
 
 - Create a function `evaluate_postfix(tokens)` that takes a list of tokens in postfix notation
-- Return the numeric result of evaluating the expression
-- The token `'~'` is a unary minus: it negates the number before it
+- Return the numeric result as a float
+- Supported binary operators: `'+'`, `'-'`, `'*'`, `'/'`, and `'^'` (power)
+- For a binary operator, pop the top value from the stack as the right operand and the next value as the left operand (so `['10', '2', '/']` computes `10 / 2`, which matters for `'-'`, `'/'`, and `'^'`)
+- The token `'~'` is a unary minus: it pops the top value from the stack and pushes its negation
 
 ## Template
 

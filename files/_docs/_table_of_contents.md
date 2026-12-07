@@ -28,10 +28,17 @@ mindmap
             str vs bytes
 ```
 
+## Outcomes
+
+- Open files safely with `with` statements using read, write, and append modes
+- Read files whole or line by line, and write or append text back to disk
+- Process text files to count, filter, search, redact, and cross-reference data across files
+- Explain how UTF-8 encodes Unicode text into bytes and handle encoding errors cleanly
+
 ## Recommended Reading Order
 
 1. [`file_basics.md`](file_basics.md) - Opening, reading, writing, and context managers
-2. [`utf8_encoding.md`](utf8_encoding.md)
+2. [`utf8_encoding.md`](utf8_encoding.md) - Text encodings, UTF-8, and bytes vs strings
 
 ## Practice Questions
 
@@ -41,8 +48,8 @@ mindmap
 2. [`count_lines`](../count_lines/count_lines.md) - Count number of lines
 3. [`write_lines`](../write_lines/write_lines.md) - Write list of lines to file
 4. [`append_line`](../append_line/append_line.md) - Append single line to file
-5. [`head`](../head/head.md) - Return first n lines
-6. [`tail`](../tail/tail.md) - Return last n lines
+5. [`head`](../head/head.md) - Print first n lines
+6. [`tail`](../tail/tail.md) - Print last n lines
 
 ### Intermediate (Text Processing)
 

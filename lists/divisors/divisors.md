@@ -4,7 +4,7 @@ Return a list of all divisors of a given number.
 
 ## Task
 
-- Create a function `divisors(n)` that takes an integer
+- Create a function `divisors(n)` that takes a positive integer
 - Return a list of all divisors of n in ascending order
 
 ## Template

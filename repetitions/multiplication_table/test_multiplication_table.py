@@ -1,9 +1,12 @@
 def test_multiplication_table(solution):
     result = solution.run(input_text="")
 
-    assert "81" in result.stdout  # 9 × 9
-    assert "64" in result.stdout  # 8 × 8
-    assert "49" in result.stdout  # 7 × 7
+    lines = [line for line in result.stdout.splitlines() if line.strip()]
+    assert len(lines) == 9, f"Expected 9 rows, got {len(lines)}: {result.stdout!r}"
 
-    lines = result.stdout.strip().split("\n")
-    assert len(lines) == 9
+    for row, line in enumerate(lines, start=1):
+        expected_row = [str(row * col) for col in range(1, 10)]
+        actual_row = line.split()
+        assert actual_row == expected_row, (
+            f"Row {row}: expected {expected_row}, got {actual_row}"
+        )

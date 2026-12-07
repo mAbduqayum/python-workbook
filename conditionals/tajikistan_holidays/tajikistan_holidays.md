@@ -1,6 +1,6 @@
 # Exercise: Tajikistan National Holidays
 
-Write a program that reads a date (month and day) from the user and determines if it corresponds to a national holiday in Tajikistan.
+Write a program that reads a month (1-12) and day as integers and determines if the date corresponds to a fixed-date national holiday in Tajikistan.
 
 ## Tajikistan National Holidays Reference Table
 
@@ -16,6 +16,8 @@ Write a program that reads a date (month and day) from the user and determines i
 | November 6  | Constitution Day          |
 
 ## Variable Date Holidays (Islamic Calendar)
+
+These Islamic calendar holidays change dates each year, so your program only checks the fixed-date holidays in the reference table.
 
 | Holiday Name | Description                      |
 |--------------|----------------------------------|

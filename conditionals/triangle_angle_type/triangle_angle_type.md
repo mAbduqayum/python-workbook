@@ -4,12 +4,12 @@ Write a program that reads three positive numbers as angles in degrees and deter
 
 ## Triangle Types
 
-| Type             | Condition              |
-|------------------|------------------------|
-| acute triangle   | All angles `< 90°`     |
-| right triangle   | One angle `= 90°`      |
-| obtuse triangle  | One angle `> 90°`      |
-| invalid triangle | Sum of angles `≠ 180°` |
+| Type             | Condition            |
+|------------------|----------------------|
+| acute triangle   | All angles < 90°     |
+| right triangle   | One angle = 90°      |
+| obtuse triangle  | One angle > 90°      |
+| invalid triangle | Sum of angles ≠ 180° |
 
 ## Examples
 

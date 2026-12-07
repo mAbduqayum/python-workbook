@@ -11,7 +11,7 @@ Implement a custom filter function that filters a list based on a callable condi
 ## Template
 
 ```python
-from typing import Callable
+from collections.abc import Callable
 
 
 def filter_list(l: list, condition: Callable) -> list:
@@ -29,4 +29,4 @@ if __name__ == "__main__":
 
 ## Note
 
-- `Callable`, from the `typing` module, is the type hint for a function
+- `Callable`, from the `collections.abc` module, is the type hint for a function

@@ -1,6 +1,6 @@
 # Decimal to Binary
 
-Write a function that converts a decimal number to binary string.
+Write a function that converts a decimal number to a binary string.
 
 You wrote this as a program in [Decimal to Binary](../../repetitions/decimal_to_binary/decimal_to_binary.md); now make it a function.
 

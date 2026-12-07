@@ -5,7 +5,7 @@ mindmap
     root((Introduction))
         Workflow
             uv run
-            pytest
+            check output
         Variables
             str
             int
@@ -30,6 +30,13 @@ mindmap
             width and alignment
             thousands separator
 ```
+
+## Outcomes
+
+- Store text and numbers in variables, and convert values between `str`, `int`, and `float`
+- Read input from the user and calculate results with arithmetic operators and `math` functions
+- Format output cleanly with f-strings, decimal precision, alignment, and separators
+- Run a program with `uv run` and check its output against examples
 
 ## Recommended Reading Order
 

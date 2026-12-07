@@ -52,3 +52,7 @@ def test_repeated_chars():
 
 def test_partial_match():
     assert is_anagram("abc", "abd") is False
+
+
+def test_same_chars_different_frequencies():
+    assert is_anagram("aab", "abb") is False

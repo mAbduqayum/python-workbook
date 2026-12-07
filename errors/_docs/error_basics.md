@@ -43,7 +43,7 @@ Python runs the `try` block line by line:
 - If a line raises any other exception, this `except` doesn't apply, and the
   program still crashes.
 
-Type `20` and the program prints `21`. Type `abc` and it prints the message
+Type `20` and the program prints "21". Type `abc` and it prints the message
 instead of a traceback.
 
 ## Keep try Short
@@ -89,7 +89,7 @@ except (ValueError, ZeroDivisionError) as e:
     print(f"Invalid input: {e}")
 ```
 
-Type `0` and it prints `Invalid input: division by zero`.
+Type `0` and it prints "Invalid input: division by zero".
 
 ## else and finally
 
@@ -139,14 +139,16 @@ except ValueError:
 
 ## Common Built-in Exceptions
 
-| Exception           | When It Occurs                  | Example               |
-|---------------------|---------------------------------|-----------------------|
-| `ValueError`        | The right type, but a bad value | `int("abc")`          |
-| `TypeError`         | The wrong type for an operation | `"a" + 1`             |
-| `IndexError`        | No item at that list index      | `[1, 2][5]`           |
-| `KeyError`          | No such key in a dictionary     | `{"a": 1}["b"]`       |
-| `ZeroDivisionError` | Division by zero                | `10 / 0`              |
-| `NameError`         | No variable by that name        | `print(totl)`         |
-| `AttributeError`    | No such attribute or method     | `"a".append("b")`     |
-| `ImportError`       | A module can't be imported      | `import nothing_here` |
-| `FileNotFoundError` | The file doesn't exist          | `open("missing.txt")` |
+| Exception           | When It Occurs                  | Example                         |
+|---------------------|---------------------------------|---------------------------------|
+| `ValueError`        | The right type, but a bad value | `int("abc")`                    |
+| `TypeError`         | The wrong type for an operation | `"a" + 1`                       |
+| `IndexError`        | No item at that list index      | `[1, 2][5]`                     |
+| `KeyError`          | No such key in a dictionary     | `{"a": 1}["b"]`                 |
+| `ZeroDivisionError` | Division by zero                | `10 / 0`                        |
+| `NameError`         | No variable by that name        | `print(totl)`                   |
+| `AttributeError`    | No such attribute or method     | `"a".append("b")`               |
+| `ImportError`       | Can't import a module or name   | `from math import nothing_here` |
+| `FileNotFoundError` | The file doesn't exist          | `open("missing.txt")`           |
+
+You'll meet `open()` and `FileNotFoundError` in the next chapter on files.

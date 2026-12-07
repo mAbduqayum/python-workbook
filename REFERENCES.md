@@ -1,6 +1,7 @@
 # References
 
-The exercises and explanations in this workbook draw on the following books.
+The exercises and explanations in this workbook draw on the following books and
+online resources.
 
 ## Books
 

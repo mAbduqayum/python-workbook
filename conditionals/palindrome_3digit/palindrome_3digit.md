@@ -1,6 +1,6 @@
 # 3-Digit Palindrome
 
-Write a program that determines if a 3-digit integer is a palindrome.
+Write a program that determines if a positive 3-digit integer is a palindrome (reads the same forward and backward).
 
 ## Examples
 

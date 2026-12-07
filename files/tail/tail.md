@@ -27,3 +27,4 @@ if __name__ == "__main__":
 
 - Print each line without the trailing newline character
 - If the file has fewer than n lines, print all lines
+- If `n <= 0`, print nothing; open the file first so a missing file still raises `FileNotFoundError`

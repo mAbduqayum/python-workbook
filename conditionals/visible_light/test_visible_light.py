@@ -26,6 +26,10 @@ import pytest
         (750, "red"),  # Upper boundary of red
         (751, "outside visible spectrum"),  # Just above visible
         (800, "outside visible spectrum"),
+        (379.9, "outside visible spectrum"),  # Non-integer just below visible
+        (449.5, "violet"),  # Non-integer in violet
+        (450.0, "blue"),  # Float boundary of blue
+        (750.5, "outside visible spectrum"),  # Non-integer just above visible
     ],
 )
 def test_visible_light(solution, wavelength, expected_output):

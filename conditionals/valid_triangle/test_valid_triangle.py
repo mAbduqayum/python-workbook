@@ -16,9 +16,12 @@ import pytest
         (7, 10, 16, "valid triangle"),  # 7+10 = 17 > 16
         (5, 12, 13, "valid triangle"),  # 5-12-13 triangle
         (1, 2, 3, "invalid triangle"),  # 1+2 = 3, not > 3
-        (0, 1, 1, "invalid triangle"),  # Includes zero (not positive)
         (2, 2, 3, "valid triangle"),  # 2+2 = 4 > 3
         (100, 1, 1, "invalid triangle"),  # 1+1 = 2, not > 100
+        (1, 5, 2, "invalid triangle"),  # 1+2 = 3, not > 5 (a + c <= b)
+        (2, 5, 3, "invalid triangle"),  # 2+3 = 5, not > 5 (a + c == b)
+        (2.5, 3.5, 4.5, "valid triangle"),  # Float valid triangle
+        (1.5, 2.0, 3.5, "invalid triangle"),  # Float boundary (1.5+2.0 = 3.5)
     ],
 )
 def test_valid_triangle(solution, a, b, c, expected_output):

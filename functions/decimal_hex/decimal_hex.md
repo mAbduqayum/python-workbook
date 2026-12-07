@@ -1,6 +1,6 @@
 # Decimal to Hexadecimal
 
-Write a function that converts a decimal number to hexadecimal string.
+Write a function that converts a decimal number to a hexadecimal string.
 
 ## Task
 

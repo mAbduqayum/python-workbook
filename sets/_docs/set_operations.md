@@ -192,4 +192,4 @@ a ^= {2, 11}         # a.symmetric_difference_update({2, 11})
 | Symmetric Diff | `a ^ b`  | `a.symmetric_difference(b)` | Elements in either, not both |
 | Subset         | `a <= b` | `a.issubset(b)`             | Is a contained in b?         |
 | Superset       | `a >= b` | `a.issuperset(b)`           | Does a contain b?            |
-| Disjoint       | -        | `a.isdisjoint(b)`           | No common elements?          |
+| Disjoint       | (none)   | `a.isdisjoint(b)`           | No common elements?          |

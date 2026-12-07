@@ -107,7 +107,7 @@ age = 25
 print("Hello", name, "you are", age, "years old")
 ```
 
-### f-strings (RECOMMENDED)
+### f-strings (recommended)
 
 ```python
 name = "Alice"
@@ -120,10 +120,20 @@ print(f"The area is: {area:.2f}")  # 2 decimal places
 
 ### String methods (useful to know)
 
+Methods are called on a string with a dot (`.`):
+
 ```python
 text = "Hello World"
 print(text.upper())         # HELLO WORLD
 print(text.lower())         # hello world
+```
+
+### String length
+
+`len()` is a built-in function, not a string method, so you pass the string to it instead of using a dot:
+
+```python
+text = "Hello World"
 print(len(text))            # 11
 ```
 

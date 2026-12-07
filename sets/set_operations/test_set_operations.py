@@ -31,6 +31,18 @@ BANNED_BINOPS = (ast.BitOr, ast.BitAnd, ast.BitXor, ast.Sub)
 BANNED_COMPARES = (ast.Lt, ast.LtE, ast.Gt, ast.GtE)
 
 
+def is_numeric_expr(node):
+    if isinstance(node, ast.Constant) and type(node.value) in (int, float):
+        return True
+    if isinstance(node, ast.Call) and isinstance(node.func, ast.Name):
+        return node.func.id == "len"
+    if isinstance(node, ast.UnaryOp) and isinstance(node.op, (ast.UAdd, ast.USub)):
+        return is_numeric_expr(node.operand)
+    if isinstance(node, ast.BinOp):
+        return is_numeric_expr(node.left) and is_numeric_expr(node.right)
+    return False
+
+
 def nodes_inside_functions(tree):
     for node in ast.walk(tree):
         if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.Lambda)):
@@ -57,9 +69,14 @@ def test_no_set_shortcuts():
                 "the |, &, -, ^ operators are not allowed"
             )
         if isinstance(node, ast.Compare):
-            assert not any(isinstance(op, BANNED_COMPARES) for op in node.ops), (
-                "the <, <=, >, >= comparisons are not allowed"
-            )
+            operands = [node.left, *node.comparators]
+            for lhs, op, rhs in zip(
+                operands[:-1], node.ops, node.comparators, strict=True
+            ):
+                if isinstance(op, BANNED_COMPARES):
+                    assert is_numeric_expr(lhs) or is_numeric_expr(rhs), (
+                        "the <, <=, >, >= set comparisons are not allowed"
+                    )
 
 
 def check(result, expected):

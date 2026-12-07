@@ -1,16 +1,16 @@
-# Text Messaging (T9)
+# Text Messaging
 
-Convert a message to old cellphone key presses.
+Convert a message to multi-tap phone keypad presses.
 
 ## Task
 
-Write a function `text_messaging(message)` that converts a text message to the sequence of key presses needed on an old
-cellphone keypad (T9 style).
+Write a function `text_messaging(message)` that converts a text message to the sequence of key presses needed on a
+classic multi-tap phone keypad (press a key once for its first symbol, twice for its second, and so on).
 
 - Conversion is case-insensitive (`'a'` and `'A'` are the same)
 - Skip characters that have no keypad mapping
 
-### T9 Keypad Layout
+### Multi-Tap Keypad Layout
 
 | Key | Symbols | Key | Symbols |
 |-----|---------|-----|---------|
@@ -23,7 +23,7 @@ cellphone keypad (T9 style).
 ## Template
 
 ```python
-T9_KEYPAD = {
+KEYPAD = {
     'A': '2', 'B': '22', 'C': '222',
     'D': '3', 'E': '33', 'F': '333',
     'G': '4', 'H': '44', 'I': '444',

@@ -16,7 +16,9 @@ and import those four functions (`infix_to_postfix` already imports
 [`precedence`](../precedence/precedence.md)). This function only has to call
 them in order, each one working on what the last one returned. (If you keep your
 `.py` files in one flat folder instead of this workbook's subfolders, drop the
-`lists.<name>.` prefix from each import.)
+`lists.<name>.` prefix from each import and name each imported file starting
+with a letter, such as `precedence.py` rather than `29_precedence.py`, because
+imported module filenames cannot start with a digit.)
 
 ## The Whole Process
 

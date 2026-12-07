@@ -92,6 +92,6 @@ Row 2: 12
 Row 3: 18
 ```
 
-Move `row_total = 0` above the outer loop and the total never resets, so it
-prints 6, 18 and 36. When a nested loop gives a wrong answer, check first where
+Move `row_total = 0` before the outer loop and the total never resets, so it
+prints 6, 18, and 36. When a nested loop gives a wrong answer, check first where
 its variables start.

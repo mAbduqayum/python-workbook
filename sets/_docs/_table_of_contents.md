@@ -28,6 +28,13 @@ mindmap
             Unique elements
 ```
 
+## Outcomes
+
+- Create sets and frozen sets, and add, remove, or test membership in `O(1)` time
+- Combine and compare sets with union, intersection, difference, and symmetric difference
+- Check subset, superset, and disjoint relationships between collections
+- Choose sets over lists for deduplication and fast lookups, avoiding common mutation pitfalls
+
 ## Recommended Reading Order
 
 1. [`set_basics.md`](set_basics.md) - Creating sets, basic operations, when to use sets

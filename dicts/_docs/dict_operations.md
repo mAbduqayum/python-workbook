@@ -107,7 +107,9 @@ doubled = {item: price * 2 for item, price in prices.items()}
 # {'apple': 1.0, 'banana': 0.6, 'cherry': 1.6}
 
 # Swap keys and values
-inverted = {value: key for key, value in d.items()}
+original = {"a": 1, "b": 2, "c": 3}
+inverted = {value: key for key, value in original.items()}
+# {1: 'a', 2: 'b', 3: 'c'}
 
 # From two lists
 keys = ["a", "b", "c"]
@@ -139,7 +141,7 @@ d1 |= d2  # In-place, same as d1.update(d2)
 
 ## Collections Module: `defaultdict` and `Counter`
 
-### defaultdict - Never Get KeyError
+### `defaultdict` - Never Get `KeyError`
 
 ```python
 from collections import defaultdict
@@ -159,7 +161,7 @@ for item in ["apple", "banana", "apricot"]:
 # {'a': ['apple', 'apricot'], 'b': ['banana']}
 ```
 
-### Counter - Counting Made Easy
+### `Counter` - Counting Made Easy
 
 ```python
 from collections import Counter

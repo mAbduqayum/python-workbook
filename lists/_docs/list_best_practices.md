@@ -17,20 +17,23 @@ if 3 < len(numbers):
 
 ```python
 # WRONG
-numbers = [1, 2, 3, 4, 5]
+numbers = [1, 2, 4, 5]
 for num in numbers:
     if num % 2 == 0:
         numbers.remove(num)  # Don't modify while iterating!
+print(numbers)  # [1, 4, 5] - 4 was skipped!
 
 # CORRECT - iterate over copy
-numbers = [1, 2, 3, 4, 5]
+numbers = [1, 2, 4, 5]
 for num in numbers[:]:
     if num % 2 == 0:
         numbers.remove(num)
+print(numbers)  # [1, 5]
 
 # BETTER - use list comprehension
-numbers = [1, 2, 3, 4, 5]
+numbers = [1, 2, 4, 5]
 numbers = [num for num in numbers if num % 2 != 0]
+print(numbers)  # [1, 5]
 ```
 
 > **Note: Why does modifying while iterating fail?**
@@ -38,10 +41,10 @@ numbers = [num for num in numbers if num % 2 != 0]
 > When you modify a list during iteration (adding/removing elements), you change the list's size and structure while
 > Python is trying to iterate through it. This causes elements to be skipped or processed multiple times.
 >
-> **Example**: If you remove an element at index 2, what was at index 3 moves to index 2, but the loop has already moved
-> to index 3, skipping the element that moved!
+> **Example**: When `2` is removed at index 1, `4` shifts from index 2 into index 1, but the loop moves on to index 2
+> (`5`), skipping `4`!
 >
-> **Solution**: Either iterate over a copy (`for item in list[:]`), or use list comprehension to create a filtered list.
+> **Solution**: Either iterate over a copy (`for num in numbers[:]`), or use list comprehension to create a filtered list.
 
 ## Best Practices
 
@@ -50,15 +53,15 @@ numbers = [num for num in numbers if num % 2 != 0]
 | **Transformations**           | `[x*2 for x in nums]`                | Manual loop with append                 |
 | **Membership testing**        | `if item in my_list:`                | `for x in my_list: if x == item:`       |
 | **Built-in functions**        | `sum(numbers)`, `max(numbers)`       | Manual loops for sum/max/min            |
-| **Iteration with index**      | `for i, val in enumerate(list):`     | `for i in range(len(list)):`            |
+| **Index and value**           | `for i, val in enumerate(items):`    | `for i in range(len(items)):`           |
 | **Copying**                   | `new = old.copy()` or `new = old[:]` | `new = old` (creates reference!)        |
 | **Naming**                    | `students`, `scores`, `temperatures` | `list1`, `data`, `arr`                  |
 | **Type consistency**          | `numbers = [1, 2, 3]`                | `mixed = [1, "two", 3.0]`               |
-| **Bounds checking**           | `if i < len(list): list[i]`          | Direct access without checking          |
+| **Bounds checking**           | `if i < len(items): items[i]`        | Direct access without checking          |
 | **Modifying while iterating** | `for item in my_list[:]:` (copy)     | `for item in my_list:` then modify      |
 | **Creating 2D lists**         | `[[0]*cols for _ in range(rows)]`    | `[[0]*cols]*rows` (creates references!) |
 | **Reversing**                 | `reversed_list = my_list[::-1]`      | Manual reverse with indices             |
-| **Sorting**                   | `sorted(list)` or `list.sort()`      | Manual sorting algorithm                |
+| **Sorting**                   | `sorted(nums)` or `nums.sort()`      | Manual sorting algorithm                |
 
 ## Quick Reference
 

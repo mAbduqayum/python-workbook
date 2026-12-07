@@ -48,7 +48,7 @@ except ValueError as e:
 An exception travels up through the calls until a `try` catches it. Catch it where
 you can do something useful about it, and let it pass everywhere else.
 
-`read_age` below has no way to ask the user again, so it doesn't catch anything.
+Here, `read_age` has no way to ask the user again, so it doesn't catch anything.
 Both its own `ValueError` and the one from `int()` reach the code that can respond:
 
 ```python

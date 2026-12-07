@@ -34,6 +34,13 @@ mindmap
             Unique keys
 ```
 
+## Outcomes
+
+- Store and look up key-value pairs safely using `[]`, `get()`, `in`, and `setdefault()`
+- Iterate over keys, values, and items, and transform or merge dictionaries with comprehensions and `|`
+- Solve counting, grouping, mapping, and complement-search problems with dictionaries
+- Use `defaultdict` and `Counter` from `collections` when they simplify your code
+
 ## Recommended Reading Order
 
 1. [`dict_basics.md`](dict_basics.md) - Creating dictionaries, basic operations, when to use dictionaries

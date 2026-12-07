@@ -74,3 +74,19 @@ class TestSixVowelWords:
         result = six_vowel_words(str(test_file))
 
         assert result == []
+
+    def test_duplicate_vowels_rejected(self, tmp_path):
+        test_file = tmp_path / "words.txt"
+        test_file.write_text("adventitiously\naaeiouy\naeeiouy\nfacetiouslyy\n")
+
+        result = six_vowel_words(str(test_file))
+
+        assert result == []
+
+    def test_extra_vowel_before_or_after_rejected(self, tmp_path):
+        test_file = tmp_path / "words.txt"
+        test_file.write_text("unfacetiously\nfacetiouslya\nfacetiously\n")
+
+        result = six_vowel_words(str(test_file))
+
+        assert result == ["facetiously"]

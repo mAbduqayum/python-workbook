@@ -2,7 +2,7 @@
 
 Write a function that calculates the great-circle distance between two points on Earth.
 
-You wrote this as a program in [Distance Between Two Points on Earth](../../intro/distance_earth/distance_earth.md); now make it a function, with the haversine formula below.
+You wrote this as a program in [Distance Between Two Points on Earth](../../intro/distance_earth/distance_earth.md); now make it a function using the haversine formula.
 
 ## Task
 

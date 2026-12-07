@@ -1,6 +1,6 @@
 # Exercise: Next Day
 
-Write a program that reads a date and computes its immediate successor (next day). Print the year, month, and day of the next day on one line, separated by spaces.
+Write a program that reads a date as three integers (year, month, and day, in that order) and computes its immediate successor (next day). Print the year, month, and day of the next day on one line, separated by spaces.
 
 ## Examples
 

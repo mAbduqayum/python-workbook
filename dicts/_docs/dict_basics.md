@@ -44,12 +44,12 @@ config = dict(host="localhost", port=8080, debug=True)
 d = {"name": "Alice", "age": 30}
 
 # Direct access (raises KeyError if key doesn't exist)
-print(d["name"])  # "Alice"
+print(d["name"])  # Alice
 
 # Safe access with get() (returns None or default if key doesn't exist)
-print(d.get("name"))  # "Alice"
+print(d.get("name"))  # Alice
 print(d.get("email"))  # None
-print(d.get("email", "not@found.com"))  # "not@found.com"
+print(d.get("email", "not@found.com"))  # not@found.com
 ```
 
 Use `d[key]` when the key must exist (a missing key is a bug you want to see), and `d.get(key, default)` when a
@@ -64,8 +64,8 @@ d["age"] = 30  # Add new key-value pair: {"name": "Alice", "age": 30}
 d["name"] = "Bob"  # Update existing value: {"name": "Bob", "age": 30}
 
 # setdefault: add key only if it doesn't exist
-d.setdefault("city", "NYC")  # {"name": "Bob", "age": 30, "city": "NYC"}
-d.setdefault("age", 25)  # {"name": "Bob", "age": 30, "city": "NYC"} (no change)
+d.setdefault("city", "NYC")  # Returns "NYC", d = {"name": "Bob", "age": 30, "city": "NYC"}
+d.setdefault("age", 25)  # Returns 30, d unchanged
 ```
 
 ### Removing Elements
@@ -130,5 +130,5 @@ d = {
 ```python
 # Later assignments overwrite earlier ones
 d = {"a": 1, "b": 2, "a": 3}
-print(d)  # {"a": 3, "b": 2} - second "a" overwrites first
+print(d)  # {'a': 3, 'b': 2} - second "a" overwrites first
 ```

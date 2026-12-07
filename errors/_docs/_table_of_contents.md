@@ -27,6 +27,13 @@ mindmap
             Don't silence errors
 ```
 
+## Outcomes
+
+- Read Python exceptions and catch specific error types with `try`, `except`, `else`, and `finally`
+- Validate inputs by raising built-in exceptions with clear messages and using `assert` for internal checks
+- Decide where to handle an error and when to check conditions first versus catching exceptions
+- Keep `try` blocks small and avoid silencing unexpected bugs
+
 ## Recommended Reading Order
 
 1. [`error_basics.md`](error_basics.md) - try/except, common exceptions, what not to do

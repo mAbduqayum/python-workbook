@@ -8,6 +8,7 @@ You added the digits of a two-digit number in [Sum of Digits in a Two-Digit Inte
 
 - Read an integer from the user
 - Calculate the sum of its digits using a loop
+- For negative numbers, ignore the minus sign and sum the digits
 - Display the sum
 
 ## Examples
@@ -16,6 +17,16 @@ You added the digits of a two-digit number in [Sum of Digits in a Two-Digit Inte
 
 ```
 12345
+```
+
+```
+15
+```
+
+**Example 2:**
+
+```
+-456
 ```
 
 ```

@@ -1,6 +1,6 @@
 # Student Year Level
 
-Write a program that takes a year number (1-4) and returns the corresponding academic year level name.
+Write a program that reads a year number (1-4) and displays the corresponding academic year level name.
 
 ## Year Levels
 

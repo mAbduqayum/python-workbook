@@ -1,6 +1,6 @@
 # Gregorian to Ordinal Date
 
-Write a function that converts a Gregorian date to ordinal date (day of year).
+Write a function that converts a Gregorian date to an ordinal date (day of year).
 
 ## Task
 

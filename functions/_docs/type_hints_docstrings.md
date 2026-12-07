@@ -39,6 +39,10 @@ def full_name(first: str, last: str) -> str:
     return first + " " + last
 ```
 
+When a function returns multiple values as a tuple (covered in detail in
+Chapter 5), list each value's type inside square brackets, such as
+`-> tuple[int, int]` for two integers or `-> tuple[float, float]` for two floats.
+
 ### Union Type Hints
 
 Sometimes a parameter or return value can be more than one type. Use `|`
@@ -58,7 +62,7 @@ def first_vowel(text: str) -> str | None:
 
 print(double(5))              # 10
 print(double(2.5))            # 5.0
-print(first_vowel("Python"))  # 'o'
+print(first_vowel("Python"))  # o
 print(first_vowel("sky"))     # None
 ```
 

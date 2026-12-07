@@ -16,4 +16,4 @@ import pytest
 def test_binary_to_decimal(solution, binary_input, expected_decimal):
     result = solution.run(input_text=f"{binary_input}\n")
 
-    assert expected_decimal in result.stdout
+    assert result.stdout.strip() == expected_decimal

@@ -48,3 +48,13 @@ def test_complex_phrase():
 
 def test_partial_match():
     assert is_phrase_anagram("hello", "help") is False
+
+
+def test_same_chars_different_frequencies():
+    assert is_phrase_anagram("aab", "abb") is False
+    assert is_phrase_anagram("a ab", "ab b") is False
+
+
+def test_punctuation_counts():
+    assert is_phrase_anagram("hello!", "hello") is False
+    assert is_phrase_anagram("a, b!", "!b, a") is True

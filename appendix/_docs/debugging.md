@@ -129,12 +129,13 @@ i=3 total=6
 ```
 
 `i` never reaches 4, because `range` stops before its end. The fix is
-`range(1, n + 1)`. Remove the extra `print` afterward: the tests compare
-everything your program prints.
+`range(1, n + 1)`. Remove the extra `print` afterward so your output matches
+the examples and any automated tests.
 
 ## When a Test Fails
 
-A failed test on a function shows the check that failed, marked with `>`:
+If you are using the workbook's automated test suite with pytest, a failed
+test on a function shows the check that failed, marked with `>`:
 
 ```
 >       assert count_lines(str(test_file)) == 3

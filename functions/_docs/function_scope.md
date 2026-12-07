@@ -36,7 +36,7 @@ print(total)  # 8
 
 ```python
 def greet(name):  # name is a local variable
-    message = f"Hello, {name}!"  # the message is also local
+    message = f"Hello, {name}!"  # message is also local
     return message
 
 print(greet("Alice"))

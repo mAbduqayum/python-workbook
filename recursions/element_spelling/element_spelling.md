@@ -1,8 +1,8 @@
 # Spelling with Element Symbols
 
-Create a recursive function that determines whether a word can be spelled using chemical element symbols.
+Create recursive functions that determine whether a word can be spelled using chemical element symbols, and return one such spelling.
 
-Element symbols are one or two letters (e.g., H, He, Li, Be, B, C, N, O, F, Ne, Na, Mg, Al, Si, P, S, Cl, Ar, K, Ca, etc.).
+Element symbols are one or two letters (for example, `H`, `He`, `Li`, `Be`, `B`, `C`, `N`, `O`).
 
 ## Template
 
@@ -36,3 +36,10 @@ if __name__ == "__main__":
     print(can_spell("bacon"))            # True (B-Ac-O-N)
     print(spell_with_elements("beach"))  # ['Be', 'Ac', 'H']
 ```
+
+## Note
+
+- Matching is case-insensitive
+- An empty string `""` counts as spellable: `can_spell("")` returns `True` and `spell_with_elements("")` returns `[]`
+- `spell_with_elements` returns symbols with their standard capitalization from `ELEMENTS` (or `None` if the word cannot be spelled)
+- If a word has multiple valid spellings (such as `"bacon"`: `['B', 'Ac', 'O', 'N']`, `['Ba', 'C', 'O', 'N']`, or `['Ba', 'Co', 'N']`), any valid spelling is accepted

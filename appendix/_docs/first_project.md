@@ -7,7 +7,7 @@ you cloned is already a Python project.
 ## Create Your First Python Project
 
 1. Open Terminal
-2. Navigate to where you want to create your project (ex. `~/repos`):
+2. Navigate to where you want to create your project (for example, `~/repos`):
 
    ```
    cd ~/repos
@@ -73,9 +73,9 @@ print("I'm learning Python!")
 
 ## What Just Happened?
 
-- **uv init** created a complete Python project structure for you
+- **`uv init`** created a complete Python project structure for you
 - **PyCharm** is where you write and edit your code
-- **uv run** executes your Python programs in the project's managed environment
+- **`uv run`** executes your Python programs in the project's managed environment
 - **Python** is the language that understands your code and makes it work
 
 ## Common Commands You'll Use
@@ -84,7 +84,8 @@ print("I'm learning Python!")
 - `uv init --python 3.15 project-name` - Create a new Python project
 - `pycharm .` - Open the current folder in PyCharm
 - `uv run hello.py` - Run a Python file
-- `uv run pytest path/to/exercise/` - Test an exercise solution
+- `uv run pytest path/to/exercise` - Test a workbook exercise solution (inside
+  the workbook folder)
 
 Congratulations! You now have a Python project of your own, ready for any program you want to write.
 To learn how the workbook's exercises work, read [`working_through_an_exercise.md`](../../intro/_docs/working_through_an_exercise.md).

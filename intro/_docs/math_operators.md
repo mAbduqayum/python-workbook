@@ -10,7 +10,7 @@ Arithmetic operators allow you to perform mathematical operations on numbers. Th
 | `-`      | Subtraction    | Subtracts the right number from the left number     |
 | `*`      | Multiplication | Multiplies two numbers                              |
 | `/`      | Division       | Divides left number by right number (returns float) |
-| `//`     | Floor Division | Divides and rounds down to nearest integer          |
+| `//`     | Floor Division | Divides and rounds down to a whole number           |
 | `%`      | Modulo         | Returns the remainder after division                |
 | `**`     | Exponentiation | Raises left number to the power of right number     |
 

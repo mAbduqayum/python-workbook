@@ -1,9 +1,13 @@
 import pytest
 
 try:
-    from word_frequency import word_frequency, word_frequency2
+    from word_frequency import word_frequency
 except ImportError:
     word_frequency = None
+
+try:
+    from word_frequency import word_frequency2
+except ImportError:
     word_frequency2 = None
 
 

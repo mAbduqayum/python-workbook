@@ -6,7 +6,7 @@ You wrote this as a program in [Caesar Cipher](../../repetitions/caesar_cipher/c
 
 ## Task
 
-- Create a function `caesar_cipher(text, shift)` that takes text and shift amount
+- Create a function `caesar_cipher(text, shift)` that takes text and a shift amount
 - Return the encrypted text
 - Preserve letter case
 - Leave non-letter characters (spaces, punctuation, digits) unchanged
