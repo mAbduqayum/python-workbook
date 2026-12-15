@@ -49,32 +49,24 @@ def read_below_hundred(num: int) -> str:
     return TENS[tens_value] + " " + ONES[ones_digit]
 
 
-def read_aloud(number: str) -> str:
-    if not number:
+def read_aloud(number: int) -> str:
+    if number < 0 or number >= 1000:
         return ""
+    if number < 100:
+        return read_below_hundred(number)
 
-    num = int(number)
-
-    if num == 0:
-        return "ZERO"
-    if num < 100:
-        return read_below_hundred(num)
-    if num < 1000:
-        hundreds = ONES[num // 100] + " HUNDRED"
-        remainder = num % 100
-        if remainder == 0:
-            return hundreds
-        return hundreds + " " + read_below_hundred(remainder)
-
-    return ""
+    hundreds = ONES[number // 100] + " HUNDRED"
+    remainder = number % 100
+    if remainder == 0:
+        return hundreds
+    return hundreds + " " + read_below_hundred(remainder)
 
 
 if __name__ == "__main__":
-    print(read_aloud("7"))  # "SEVEN"
-    print(read_aloud("15"))  # "FIFTEEN"
-    print(read_aloud("42"))  # "FORTY TWO"
-    print(read_aloud("90"))  # "NINETY"
-    print(read_aloud("100"))  # "ONE HUNDRED"
-    print(read_aloud("105"))  # "ONE HUNDRED FIVE"
-    print(read_aloud("0"))  # "ZERO"
-    print(read_aloud(""))  # ""
+    print(read_aloud(7))  # "SEVEN"
+    print(read_aloud(15))  # "FIFTEEN"
+    print(read_aloud(42))  # "FORTY TWO"
+    print(read_aloud(90))  # "NINETY"
+    print(read_aloud(100))  # "ONE HUNDRED"
+    print(read_aloud(105))  # "ONE HUNDRED FIVE"
+    print(read_aloud(0))  # "ZERO"
