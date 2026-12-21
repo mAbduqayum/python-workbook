@@ -2,7 +2,7 @@
 
 Write functions that spell out a number of seconds in words.
 
-In [Time Converter](../../intro/time_seconds/time_seconds.md) you split seconds into minutes and seconds; now write the result out in words.
+In [Units of Time (Again)](../../intro/time_reverse/time_reverse.md) you split seconds into days, hours, minutes and seconds; now write the result out in words.
 
 ## Task
 
