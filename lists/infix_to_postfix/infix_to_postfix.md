@@ -11,11 +11,10 @@ Convert an infix expression to postfix notation (Reverse Polish Notation).
 
 Solve the [`precedence`](../precedence/precedence.md) exercise first. The
 algorithm needs it to decide which operator binds tighter, and you can import
-the function you already wrote rather than writing it a second time. (If you
-keep your `.py` files in one flat folder instead of this workbook's subfolders,
-write `from precedence import precedence`, and name the file `precedence.py`
-rather than `29_precedence.py` because imported module filenames must start with
-a letter, not a digit.)
+the function you already wrote rather than writing it a second time. (Python
+can't import a file or folder whose name starts with a digit, such as
+`29_precedence.py` or `05_lists`. If yours do, copy your `precedence` function
+from that exercise into this file in place of the template's import.)
 
 ## Template
 
