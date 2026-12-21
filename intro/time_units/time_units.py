@@ -1,6 +1,5 @@
-days = int(input("Enter days: "))
-hours = int(input("Enter hours: "))
-minutes = int(input("Enter minutes: "))
-seconds = int(input("Enter seconds: "))
-total_seconds = days * 86400 + hours * 3600 + minutes * 60 + seconds
-print(f"{total_seconds}")
+d = int(input("Enter days: "))
+h = int(input("Enter hours: "))
+m = int(input("Enter minutes: "))
+s = int(input("Enter seconds: "))
+print(d * 86400 + h * 3600 + m * 60 + s)

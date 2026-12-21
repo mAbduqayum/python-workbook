@@ -21,7 +21,7 @@ Amount of gas: 98.47 moles
 `PV = nRT` → `n = PV / (RT)` where:
 
 - `P` = pressure in pascals
-- `V` = volume in cubic meters (convert from liters: `1 liter = 0.001 m³`)
+- `V` = volume in cubic meters
 - `n` = amount in moles
 - `R = 8.314 J/(mol·K)` (ideal gas constant)
 - `T` = temperature in Kelvin = `°C + 273.15`

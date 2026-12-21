@@ -1,7 +1,7 @@
-num1 = int(input())
-num2 = int(input())
-num3 = int(input())
-min_num = min(num1, num2, num3)
-max_num = max(num1, num2, num3)
-mid_num = (num1 + num2 + num3) - min_num - max_num
-print(min_num, mid_num, max_num)
+a = int(input())
+b = int(input())
+c = int(input())
+x = min(a, b, c)
+z = max(a, b, c)
+y = a + b + c - x - z
+print(x, y, z)

@@ -9,5 +9,5 @@ import pytest
         ("100\n", "Temperature in Fahrenheit: 212.00\nTemperature in Kelvin: 373.15"),
     ],
 )
-def test_celsius_convert(solution, input_params, expected_output):
+def test_temperature_units(solution, input_params, expected_output):
     solution.check_output(input_text=input_params, expected_output=expected_output)
