@@ -85,6 +85,15 @@ age = int(input("Enter age: "))
 price = float(input("Enter price: "))
 ```
 
+### Integer or float?
+
+Exercises often leave this choice to you, so think about what the value means:
+
+- Things you **count** are integers: people, years, items.
+- Amounts that can have a decimal part are floats: lengths, weights,
+  temperatures, prices. Read them with `float()` even if the example shows a
+  whole number.
+
 ## Arithmetic Operations
 
 For detailed arithmetic operators and examples, see [`math_operators.md`](math_operators.md).
