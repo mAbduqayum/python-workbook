@@ -6,7 +6,7 @@ Generate and display Collatz sequences for integers entered by the user.
 
 - Read an integer `n` from the user
 - Display the Collatz sequence starting with `n` and ending with 1
-- Continue reading new values until user enters `n` ≤ 0
+- Continue reading new values until user enters `n <= 0`
 
 ## The Collatz Sequence Algorithm
 
