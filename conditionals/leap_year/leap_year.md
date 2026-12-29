@@ -4,12 +4,7 @@ Write a program that determines whether a given year is a leap year.
 
 ## Leap Year Rules
 
-A year is a leap year if:
-
-1. **Divisible by 400** → "leap year"
-2. **Divisible by 100** (but not 400) → "not leap year"
-3. **Divisible by 4** (but not 100) → "leap year"
-4. **All other years** → "not leap year"
+A year is a leap year if it is divisible by 4. However, a year divisible by 100 is not a leap year, unless it is also divisible by 400. Print "leap year" or "not leap year".
 
 ## Examples
 
