@@ -4,12 +4,12 @@ Write a program that reads a sound level in decibels (an integer) from the user 
 
 ## Sound Level Reference Table
 
-| Noise         | Decibel Level |
-|---------------|---------------|
-| quiet room    | 40 dB         |
-| alarm clock   | 70 dB         |
-| gas lawnmower | 106 dB        |
-| jackhammer    | 130 dB        |
+| Noise       | Decibel Level |
+|-------------|---------------|
+| quiet room  | 30 dB         |
+| alarm clock | 70 dB         |
+| crying baby | 100 dB        |
+| jet engine  | 140 dB        |
 
 ## Examples
 
@@ -46,9 +46,9 @@ quieter than quiet room
 **Example 4:**
 
 ```
-140
+150
 ```
 
 ```
-louder than jackhammer
+louder than jet engine
 ```
