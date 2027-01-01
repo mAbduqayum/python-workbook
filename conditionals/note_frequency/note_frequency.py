@@ -1,13 +1,9 @@
-note = input()
+note = input().upper()
+output = "invalid note"
 
 if len(note) == 2:
     note_name, octave_char = note
-    note_name = note_name.upper()
-    in_octave_range = octave_char in "01234567" or (
-        octave_char == "8" and note_name == "C"
-    )
-
-    if note_name in "CDEFGAB" and in_octave_range:
+    if note_name in "CDEFGAB" and (octave_char in "01234567" or note == "C8"):
         if note_name == "C":
             base_freq = 261.63
         elif note_name == "D":
@@ -26,8 +22,6 @@ if len(note) == 2:
         octave = int(octave_char)
         # Each octave up doubles the frequency; the base frequencies are octave 4
         frequency = base_freq * 2 ** (octave - 4)
-        print(f"{frequency:.2f}")
-    else:
-        print("invalid note")
-else:
-    print("invalid note")
+        output = f"{frequency:.2f}"
+
+print(output)
